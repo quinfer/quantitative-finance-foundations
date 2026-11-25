@@ -227,7 +227,7 @@ Avoid promotional claims from data vendors. Demand empirical evidence with prope
 
 Set the benchmark and time-ordered evaluation before tuning. Record the features, models and parameter combinations you try. If you report the winner of a strategy search, explain the search behind that result and check how often its ranking changes across partitions. Keep that diagnosis distinct from the evaluation of a forward trading rule.
 
-Report both forecast performance and the performance of the portfolio that uses it. An improvement in prediction may have little economic value after turnover and trading costs. Compare a simple rule with the same investable universe and cost assumptions. Show how results vary by period and how they change under a different cost or market-impact estimate.
+Report forecast performance and portfolio performance side by side. Use the same dates and investable universe for the new model and the simple rule. Compare turnover and gross returns first, then apply the same trading-cost assumptions to both portfolios. Which result would reverse if the assumed cost increased? Keep a record of the models tried, so a reader can judge the effect of selecting the winner. [Backtesting lab](https://financialdatascience.co.uk/labs/lab10_backtesting.html) · [Curriculum projects](../CURRICULUM.md#phase-4-advanced-applications-months-1012)
 
 Interpret the result in terms of the financial question. State when each predictor was available and why it could matter. Explain which patterns you can document and which economic mechanisms would need a different research design to test. [Essential readings](../papers/essential-readings.md)
 

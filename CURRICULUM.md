@@ -2,17 +2,17 @@
 
 Start by explaining where a portfolio return came from. You will then ask how much of what you observe is predictable, what it would cost to trade on a forecast and how the evidence changes when you try many models. By the end, you should be able to state a financial question, choose a method that answers it and give someone else the information they need to reproduce your result.
 
-The four phases give an indicative twelve-month plan for self-study. Work on the readings and code together. Use the Quick Start to choose a first task, then use the checks below to judge whether you are ready to move on. [Quick Start](QUICKSTART.md) · [Research papers by phase](papers/essential-readings.md#6-connecting-papers-to-curriculum-phases)
+The four phases give an indicative twelve-month plan for self-study. For each task, identify the question and do a small check first. Read the section you need, implement the method and write down what the result supports under the assumptions you used. The exercise index links each task to a place to practise. [Quick start](QUICKSTART.md) · [Exercise index](exercises/README.md) · [Research papers by phase](papers/essential-readings.md#6-connecting-papers-to-curriculum-phases)
 
 ## Phase 1: Foundations (months 1–3)
 
-Begin with returns, weights and covariance. Use Strang to work through vectors, projections and matrix decompositions as you calculate portfolio risk. Use Resnick to study expectation and convergence alongside simulation. Read Shreve on probability spaces and conditional expectation when you are ready for continuous-time models. Use McKinney to organise price data in pandas and consult Slatkin as you turn repeated notebook steps into functions. [Mathematics](resources/mathematical-foundations.md) · [Programming](resources/programming-practices.md)
+Begin with the return and rebalancing check in the quick start, then check the variance of a two-asset portfolio as you prepare for optimisation. Use Strang to work through vectors, projections and matrix decompositions as you calculate portfolio risk. Use Resnick to study expectation and convergence alongside simulation. Read Shreve on probability spaces and conditional expectation when you are ready for continuous-time models. Use McKinney to organise price data in pandas and consult Slatkin as you turn repeated notebook steps into functions. [Mathematics](resources/mathematical-foundations.md) · [Programming](resources/programming-practices.md)
 
 1. **Portfolio returns and performance.** Compare equal-weighted and value-weighted equity portfolios. For a historical index replication, use membership and weights available at each date. If you have only a fixed list of assets, report the result for that sample and explain how its selection limits the comparison. Document corporate actions and missing observations, then report rolling volatility and Sharpe ratios with their frequency and assumptions.
 2. **Mean–variance optimisation.** Build an efficient frontier and compare it under long-only and leverage constraints. Change the estimated means or covariance matrix and show how the weights respond. Compare a simple case with a library implementation.
 3. **GARCH estimation.** Fit a GARCH(1,1) model to equity index returns by maximum likelihood. Compare your estimates with a library using the same return scaling, mean specification and innovation distribution. Investigate any difference before using the model to forecast.
 
-Before moving on, explain one data decision that changed a result and show how you checked one calculation independently.
+Before moving on, hand-check one portfolio return using the weights known at the start of that period. Show what changed when you altered a data or modelling choice. [Return check](QUICKSTART.md#check-one-calculation-by-hand) · [Covariance check](resources/mathematical-foundations.md#check-the-mathematics-in-a-small-case)
 
 ## Phase 2: Econometric methods (months 4–6)
 
@@ -22,7 +22,7 @@ Distinguish a forecasting question from a causal question. Tsay gives you models
 5. **Cointegration and pairs trading.** Test whether a pair of securities has a stable long-run relationship. Form the rule on a training period, test it on later observations and state the costs, rebalancing dates and risk limits. Explain separately what the cointegration test says and what the trading result says.
 6. **Regularised return prediction.** Compare ridge, lasso and elastic net with ordinary least squares. Use time-ordered validation for tuning and a later test sample for evaluation. Explain how the coefficients and forecast errors change across specifications.
 
-Before moving on, show which observations were available at each model choice. For a causal analysis, state the identifying assumption and explain which parts of it the data can help you assess.
+Before moving on, give a timeline that separates fitting, tuning and evaluation on later data. Say what the forecast comparison measures. If you also make a causal claim, state the identifying assumption and explain which parts of it the data can help you assess. [Comparison and inference](resources/econometric-methods.md#what-your-comparison-can-establish)
 
 ## Phase 3: Market microstructure (months 7–9)
 
@@ -32,7 +32,7 @@ A strategy trades at prices shaped by spreads, available depth and the response 
 8. **Optimal execution.** Implement the Almgren–Chriss model and compare it with schedules based on time or market volume. Show how the comparison changes with order size and assumptions about impact.
 9. **Order book simulation.** Build a small limit order book and test a market-making rule. Measure inventory exposure and investigate how fill assumptions and adverse selection affect simulated results.
 
-Before moving on, state which costs you can estimate from the data and which enter through a modelling assumption.
+Before moving on, reproduce the three spread measures on one trade. Check whether your data support the timestamps, trade direction and quote depth you need. State which costs come from observed trades or quotes and which enter through a modelling assumption. [Spread check and execution assumptions](resources/market-microstructure.md#check-the-execution-assumptions)
 
 ## Phase 4: Advanced applications (months 10–12)
 
@@ -46,4 +46,4 @@ Bring prediction, portfolio construction and trading costs into one study. Read 
 
 For each task, keep the question, inputs, code and results together. Report the magnitude of the result in financial units as well as its statistical uncertainty. Explain which assumptions matter, what happened when you changed them and what the evidence still leaves open. For a strategy search, record the rules you tried so that readers can tell how the reported rule was selected.
 
-Use the same standard when reading new research. Start with one finding, examine how the authors obtained it and try to reproduce a table or figure where the inputs are available. [How to read and reproduce a paper](papers/essential-readings.md#implementation-and-replication-strategy)
+Use the same standard when reading new research. Start with one finding and try to reproduce its calculation where the inputs are available. If you use a different sample or simpler implementation, state that choice and describe the comparison you can make. [How to read and reproduce a paper](papers/essential-readings.md#implementation-and-replication-strategy)

@@ -283,8 +283,8 @@ Read Markowitz to understand the portfolio problem when expected returns and cov
 
 ## Implementation and Replication Strategy
 
-1. Choose one result and write down the financial question, sample and method. Record which inputs and choices you need to recover the result.
-2. Reproduce the table or figure where the inputs are available. If you use a substitute sample or change the design, label the result as an extension and explain the difference.
-3. Change one assumption or choice at a time. Report where the result holds up and where it changes, then give the commands needed to rerun your analysis.
+1. Choose one table or figure. Write down the financial question, sample, comparison and date at which each input was available. Record the paper version and the page, section or table you consulted.
+2. Reproduce the calculation where the inputs are available. If you use a substitute sample, use the authors’ units where possible and label the result as an extension. Explain what the different sample or design lets you compare.
+3. Change one assumption or choice at a time. Record what changes in the result and which conclusion depends on it, then give the commands needed to rerun your analysis. [Exercise index](../exercises/README.md)
 
 Use your notes to connect the paper to the task it supports. [Quick Start](../QUICKSTART.md) · [Curriculum](../CURRICULUM.md) · [Contributing](../CONTRIBUTING.md)

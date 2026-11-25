@@ -184,6 +184,8 @@ For inference, match the standard errors to the dependence in the data. Residual
 
 For forecasting, define what the model could have known at each decision. Tune it on rolling or expanding windows and reserve later observations for evaluation. Where outcomes span several periods, check that the outcomes used in fitting have ended before the evaluation window begins. Compare a regularised or nonlinear model with an ordinary least squares or simple forecasting benchmark on the same dates. Report the gain and its uncertainty.
 
+Before running the forecasting exercises, draw a timeline on paper. For one forecast, mark the last date used to fit the model, the last date used to choose its settings and the dates covered by the forecast outcome. If an outcome used in fitting still runs into the evaluation period, revise the split. Use that timeline when comparing the [time series lab](https://financialdatascience.co.uk/labs/lab03_time_series.html) with your own data.
+
 For a causal claim, describe the institutional facts or research design that support the comparison. State how omitted variables, reverse causality or selection could change the interpretation. In a difference-in-differences design, for example, explain why the comparison group provides a credible account of how the treated group would have changed without the intervention.
 
 When you search many specifications, record the tests and identify the family they belong to before choosing a multiple-testing adjustment. If the result informs portfolio weights, compare the allocation and its later performance with a simple benchmark and test sensitivity to estimation error. [Multiple testing and portfolio choice](../papers/essential-readings.md)
@@ -250,7 +252,7 @@ Tasks:
 - Apply to predicting equity returns from characteristics
 - Compare to naïve k-fold cross-validation (which violates temporal ordering)
 - Demonstrate information leakage from improper cross-validation
-- Compute performance metrics (MSE, directional accuracy, Sharpe ratio)
+- Compare forecast errors using MSE and directional accuracy on the same dates. For a Sharpe ratio, first define the trading rule that converts forecasts into positions, its costs and the excess-return convention.
 
 ### Exercise 3: Regularised Regression for Return Prediction
 

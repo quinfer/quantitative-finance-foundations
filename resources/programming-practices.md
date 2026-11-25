@@ -4,56 +4,18 @@ A notebook can produce a plausible return series even when the input dates are r
 
 ## Preparation
 
-You should be able to run a Python script and write a function. Use the return calculation in the Quick Start to practise loading a file with pandas. Then use the examples below to move repeated steps into functions and test them.
+Run the quick-start example on its three closes. Next put those prices in a dated table and get the same £105.00 result from pandas. Use a test with the same expected value when you move the calculation into a function. Add a case with out-of-order dates and decide whether your function should sort the input or refuse it. [Quick-start calculation](../QUICKSTART.md#check-one-calculation-by-hand)
 
 ## Core Resources
 
 ### Python for Data Analysis (Wes McKinney)
 
-**What it provides**: Comprehensive guide to data manipulation using pandas, numpy, and related libraries. McKinney created pandas, so this represents authoritative treatment of the primary tool for financial data analysis in Python.
+Use the third edition alongside one dated price file. Select the sections you need for the calculation you are doing. [Author’s open third edition](https://wesmckinney.com/book/)
 
-**How to use it**: Work through systematically with financial data:
-
-**Chapter 1-3: Python Basics and Built-in Data Structures**
-
-- Review if needed, focus on aspects relevant to data analysis
-- List comprehensions, dictionaries, sets for data manipulation
-
-**Chapter 4-5: NumPy Basics and Getting Started with pandas**
-
-- Array-oriented programming with NumPy
-- Series and DataFrame fundamentals
-- Indexing and selection
-
-**Chapter 6-7: Data Loading and Cleaning**
-
-- Reading various file formats (CSV, Excel, HDF5, SQL)
-- Handling missing data
-- String manipulation and text data
-
-**Chapter 8-9: Data Wrangling and Preparation**
-
-- Joining and combining datasets
-- Reshaping and pivoting
-- GroupBy mechanics
-
-**Chapter 10: Time Series**
-
-- Date/time types and tools
-- Resampling and frequency conversion
-- Window functions for rolling statistics
-
-**Chapter 11-12: Advanced pandas and Modeling**
-
-- Categorical data
-- Group operations and split-apply-combine
-- Integration with statsmodels and scikit-learn
-
-**Implementation focus**: Implement every example using financial data. Download stock prices, compute returns, handle missing data, calculate rolling statistics, merge with fundamental data. Pandas mastery proves essential for financial data manipulation.
-
-**Common difficulties**: Students often struggle with multi-indexing and complex groupby operations. These prove essential for panel data (multiple securities over time). Work through examples systematically—these patterns appear constantly in quantitative finance.
-
-**Why this matters**: Nearly all quantitative finance involves manipulating time series and panel data. Proficiency with pandas distinguishes productive researchers from those constantly fighting their tools.
+- **Chapters 2–5.** Choose the refreshers on Python, arrays and pandas you need to inspect three prices and compute two returns.
+- **Chapters 6–8.** Load the prices, check missing values and join a second file. Write down the columns that identify a unique observation. With fundamentals, check the dates on which the values became available.
+- **Chapters 9–11.** Plot the return series, group a panel by security and apply the rolling window. Check one group and one window by hand before applying the operation to the panel.
+- **Chapter 12.** Consult the modelling libraries when the data and evaluation split are ready to use.
 
 ### Effective Python (Brett Slatkin)
 

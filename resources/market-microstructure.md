@@ -226,7 +226,11 @@ For students focusing on FX:
 
 ## Check the execution assumptions
 
-Begin with the price and quantity a strategy could have traded. Use the spread, available depth and any data on actual fills to decide how to model the difference between a reference price and an execution price. Show how results change when you vary order size, delay or the treatment of partially filled orders.
+**Illustration.** Consider a synthetic buy at £100.02 when the bid is £99.98 and the ask is £100.02. Five minutes later the midpoint is £100.01. Calculate the quoted, effective and realised spreads in pounds per share using the two-sided spread convention.
+
+The quoted spread is £0.04. For the buy, the effective spread is twice the difference between the execution price and the initial midpoint, giving £0.04. The realised spread uses twice the difference between the execution price and the later midpoint, giving £0.02. The remaining £0.02 comes from twice the change in the midpoint over the five-minute horizon. Use the opposite trade sign for a sell. Check this arithmetic on one matched trade and quote before aggregating across trades. [Transaction cost exercise](#exercise-1-measuring-transaction-costs)
+
+For execution, use the spread, available depth and any actual fills to decide how to model the price and quantity a strategy could have traded. Show how results change when you vary order size, delay or the treatment of partially filled orders.
 
 For a liquidity-providing strategy, examine both fill rates and subsequent price movements. An order can be more likely to fill just before the price moves against it. State how the simulator models that selection and show how sensitive the result is to the assumption.
 
@@ -236,7 +240,7 @@ Compare spreads and volume across the trading day before applying a single cost 
 
 ### Data Requirements and Processing
 
-**Tick data**: Full order book depth, trades with direction classification, and timestamps at millisecond or better resolution. Sources include:
+Choose the data for the measure. For spreads you need time-stamped trades and quotes, and a trade direction supplied by the feed or inferred using a documented rule. To reconstruct depth or study cancellations, check whether the feed records those book events at usable resolution. Check the coverage and permissions before committing to an exercise. Potential sources include:
 
 - NYSE TAQ (Trades and Quotes)
 - Thomson Reuters Tick History
@@ -340,7 +344,7 @@ def transaction_cost_analysis(trades, quotes):
     Returns:
     effective_spread: Price relative to midpoint at trade time
     realised_spread: Price relative to midpoint 5 minutes later
-    price_impact: Permanent component of transaction cost
+    price_impact: Signed midpoint change at the stated horizon, on the spread scale
     """
     # Your implementation here
     pass

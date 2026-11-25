@@ -20,7 +20,7 @@ Review derivatives and integrals, matrix operations and basic probability as the
 
 Don't expect immediate mastery of all measure-theoretic details. Focus on developing intuition for concepts whilst accepting some formalism remains abstract initially. The measure theory becomes clearer with repeated exposure and implementation.
 
-**Implementation connections**: After Chapter 4, implement geometric Brownian motion simulation and pricing of European options. After Chapter 5, implement binomial tree methods and verify convergence to Black-Scholes. These implementations crystallise abstract concepts.
+After Chapter 4, simulate geometric Brownian motion and compare a European option price with the relevant Black–Scholes–Merton calculation. Chapter 5 develops risk-neutral pricing. For a discrete tree, use Volume I and check convergence as you refine the tree under matched model inputs. [Volume II contents](https://link.springer.com/book/9780387401010) · [Volume I, The Binomial Asset Pricing Model](https://link.springer.com/book/10.1007/978-0-387-22527-2)
 
 **Common difficulties**: Students often struggle with measure-theoretic probability (Chapter 1) and conditional expectation (Chapter 2). Don't get stuck here—proceed to Brownian motion (Chapter 3) where concepts become more concrete, then return to earlier chapters as needed.
 
@@ -99,7 +99,9 @@ The convergence concepts (Chapter 4) and conditioning (Chapter 5) prove essentia
 
 ## Check the mathematics in a small case
 
-Work a two-variable example by hand before you call a library. Compare the answers and make sure the inputs express the same problem. In the portfolio exercise, perturb the covariance matrix and record how the weights change. If a small perturbation leads to a large change, inspect the condition of the matrix and the constraints you imposed.
+**Illustration.** Two assets have annual return standard deviations of 10% and 20% and a correlation of 0.25. Allocate half to each. Calculate the covariance, then predict what happens to portfolio volatility if only the correlation falls to zero.
+
+The covariance is 0.25 × 0.10 × 0.20 = 0.005 in squared return units. For equal weights the variance is 0.25 × 0.10² + 0.25 × 0.20² + 2 × 0.25 × 0.005 = 0.015. Its square root gives annual volatility of about 12.25%. At zero correlation the covariance term drops out and volatility falls to about 11.18%. Reproduce both answers with the quadratic form wᵀΣw. Then use the optimisation exercise to see how a change to the covariance matrix affects the chosen weights. [Portfolio optimisation exercise](#exercise-3-portfolio-optimisation-using-matrix-notation)
 
 Use simulation to see what a mathematical result predicts. For a convergence result, write down the conditions first, then simulate one case that meets them and one that breaks a condition. The simulation illustrates the result and helps identify where your calculation or intuition has gone astray.
 
