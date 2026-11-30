@@ -25,6 +25,32 @@ With buy and hold, A’s position is worth £55 at the first close and B’s is 
 
 </details>
 
+## Check it in Python
+
+Paste the example into a Python interpreter or notebook. It uses Python’s standard features, so you can run it as soon as you have Python.
+
+```python
+prices = [(100, 100), (110, 100), (99, 110)]
+wealth = 100.0
+
+for earlier, later in zip(prices, prices[1:]):
+    asset_returns = [end / start - 1 for start, end in zip(earlier, later)]
+    portfolio_return = sum(asset_returns) / len(asset_returns)
+    wealth *= 1 + portfolio_return
+    print(f"Portfolio return: {portfolio_return:.2%}")
+
+print(f"Final value: £{wealth:.2f}")
+```
+
+Check for 5.00%, 0.00% and £105.00. Now change A’s final price to £132 and leave the other prices fixed. Predict whether rebalancing still finishes ahead before you rerun the calculation. Check both strategies.
+
+<details>
+<summary>Check the changed price</summary>
+
+A now earns 20% in the second period. With equal weights, the portfolio earns 15% over that period and ends at £120.75. Buy and hold ends at £121 because it carries a larger weight in A into the second period. Both results still assume costless trading.
+
+</details>
+
 ## Choose your starting point
 
 - **If you study finance**, use a question about returns or portfolio risk to practise working with data in Python. Compare the timing of the weights in the hand calculation with the requirements of Task 1. [Curriculum foundations](CURRICULUM.md#phase-1-foundations-months-13) · [Programming practices](resources/programming-practices.md)
@@ -51,22 +77,7 @@ conda activate qf-foundations
 jupyter notebook
 ```
 
-In a notebook or Python interpreter, use the prices from the worked example to check the rebalanced portfolio. This snippet uses only Python’s standard features.
-
-```python
-prices = [(100, 100), (110, 100), (99, 110)]
-wealth = 100.0
-
-for earlier, later in zip(prices, prices[1:]):
-    asset_returns = [end / start - 1 for start, end in zip(earlier, later)]
-    portfolio_return = sum(asset_returns) / len(asset_returns)
-    wealth *= 1 + portfolio_return
-    print(f"Portfolio return: {portfolio_return:.2%}")
-
-print(f"Final value: £{wealth:.2f}")
-```
-
-Check for 5.00%, 0.00% and £105.00. Then change the second close and predict the effect before running the code again. Keep your analysis in a separate Git repository and record the data source, retrieval date, dependency versions and commands needed to rerun it. [Environment specification](environment.yml) · [Version control and testing](resources/programming-practices.md#version-control-with-git)
+Keep your analysis in a separate Git repository. Record the data source, retrieval date, dependency versions and commands needed to rerun it. [Environment specification](environment.yml) · [Version control and testing](resources/programming-practices.md#version-control-with-git)
 
 ## Your first week
 

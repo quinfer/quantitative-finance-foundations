@@ -10,197 +10,39 @@ Start with a trade and its accompanying quote. Make sure you can work with time 
 
 ### Market Microstructure Theory (Maureen O'Hara)
 
-**What it provides**: Comprehensive theoretical treatment of information economics applied to trading. Develops formal models of dealer behaviour, informed trading, and market design. This is the standard reference for microstructure theory.
+Why might a dealer quote different prices to buy and to sell? Read Chapters 2 and 3 side by side. The inventory models give the dealer a reason to adjust quotes as the position changes. The information-based models ask what an incoming order might reveal about value. Write down a prediction from each model and say what data you would need to tell them apart. Chapter 1 introduces the market-making problem if you are new to it. [Wiley contents](https://www.wiley-vch.de/en/areas-interest/finance-economics-law/accounting-13ac/corporate-finance-13ac3/market-microstructure-theory-978-1-55786-443-7)
 
-**How to use it**: Work through systematically:
-
-**Chapter 1: Market Microstructure: An Overview**
-
-- Why microstructure matters for asset pricing
-- Alternative trading mechanisms
-- Relationship between microstructure and market efficiency
-
-**Chapter 2: Inventory Models**
-
-- Dealer inventory management
-- Bid-ask spreads and inventory costs
-- Ho-Stoll model and extensions
-
-**Chapter 3: Information-Based Models**
-
-- Adverse selection and informed trading
-- Glosten-Milgrom sequential trade model
-- Kyle model of strategic informed trading
-
-**Chapter 4: Strategic Trader Models**
-
-- Market manipulation and corners
-- Bluffing and signalling in markets
-- Sunshine trading and pre-announcement
-
-**Chapter 5: Market Structures**
-
-- Dealer markets vs. order-driven markets
-- Hybrid market structures
-- Competition between trading venues
-
-**Chapter 6: Empirical Evidence**
-
-- Measuring components of bid-ask spread
-- Tests of information models
-- Cross-sectional determinants of liquidity
-
-**Why this matters**: Microstructure theory explains why bid-ask spreads exist, how informed traders extract profits, and what determines market liquidity. These aren't minor frictions—they fundamentally affect trading profitability. Strategies that appear profitable ignoring microstructure often lose money after accounting for realistic transaction costs and market impact.
-
-**Common difficulties**: The formal modelling requires game theory and information economics background. Don't get stuck on technical details—focus on economic intuition and empirical implications. What does the model predict? How would you test it? What does it imply for trading strategies?
-
-**Implementation connections**: After studying inventory models, examine how dealer quotes respond to inventory positions empirically. After learning information models, develop methods for detecting informed trading. Theory guides empirical investigation.
+For strategic trading, use Chapters 4 and 5 for the models of informed and uninformed traders. Chapter 6 follows the implications for prices. Read Chapter 8 if your question concerns liquidity across markets.
 
 ### Empirical Market Microstructure (Joel Hasbrouck)
 
-**What it provides**: Rigorous empirical methods for studying microstructure effects using actual market data. Bridges theory and measurement, showing how to estimate transaction costs, decompose price changes, and test microstructure theories.
+What can you measure with trades alone, and what requires quotes? For Task 7, start with Chapter 14 on the measurement of trading costs. Chapter 3 gives you the Roll model if you want to estimate spreads from trade prices. Compare that estimate with a measure from matched trades and quotes and state what assumptions the comparison depends on. Use Chapters 12 and 13 when your question requires limit order markets and depth. [Oxford contents](https://academic.oup.com/book/52241) · [Spread exercise](#exercise-1-measuring-transaction-costs)
 
-**How to use it**: Focus on methods most relevant to quantitative trading:
-
-**Chapter 2: The Bid-Ask Spread**
-
-- Roll's spread estimator
-- Effective spreads and price impact
-- High-frequency spread measurement
-
-**Chapter 3: Measuring Information in Prices**
-
-- Variance ratios and random walk tests
-- Price discovery metrics
-- Information shares
-
-**Chapter 4: The Information Content of Trades**
-
-- Signed trade classification (Lee-Ready algorithm)
-- Price impact of trades
-- Trade informativeness measures
-
-**Chapter 5: Liquidity and Trading Costs**
-
-- Transaction cost measurement
-- Intraday liquidity patterns
-- Cross-sectional determinants of liquidity
-
-**Chapter 6: Market Depth**
-
-- Order book dynamics
-- Resilience and depth
-- Price impact functions
-
-**Chapter 7: High-Frequency Data Analysis**
-
-- Microstructure noise in high-frequency prices
-- Realised volatility estimation
-- Bid-ask bounce and optimal sampling
-
-**Implementation strategy**: Obtain high-frequency data (TAQ, Thomson Reuters Tick History, or similar). Implement spread measures, price impact estimation, and signed trade classification. Compare results to published studies. Differences often reveal important institutional details.
-
-**Why this matters**: You cannot evaluate trading strategy profitability without realistic transaction cost estimates. Hasbrouck provides methods for measuring costs empirically rather than assuming arbitrary constants. Price impact measurement proves critical for scaling strategies from small to large capital.
-
-**Common difficulties**: High-frequency data requires careful cleaning—bad ticks, reporting errors, and exchange idiosyncrasies abound. Students often underestimate data preprocessing effort. Hasbrouck addresses these issues, but applying methods to actual data reveals additional complications.
-
-**Complementary resource**: Hasbrouck's online materials include code examples and datasets: http://people.stern.nyu.edu/jhasbrou/
+Use Chapter 9 to move from a single trade to dynamic models of prices and order flow. Chapter 10 covers multiple securities and prices. For venue-level price discovery, read the paper on information shares alongside the book. [Price discovery readings](../papers/essential-readings.md#22-information-content-and-price-discovery)
 
 ### Algorithmic and High-Frequency Trading (Álvaro Cartea, Sebastian Jaimungal & José Penalva)
 
-**What it provides**: Modern treatment bridging microstructure theory, stochastic optimal control, and algorithmic trading implementation. Develops optimal execution models, market making strategies, and high-frequency trading methods with rigorous mathematical foundations.
+How quickly should you execute a large order? Start with Sections 6.2–6.5 for continuous execution with temporary and permanent impact, then compare your schedule with an even schedule in Task 8. Chapter 7 extends the problem to order flow and dark pools. Chapter 8 lets you compare limit and market orders, and Chapter 9 studies volume targets. [Cambridge contents](https://assets.cambridge.org/97811070/91146/frontmatter/9781107091146_frontmatter.pdf) · [Execution exercise](#exercise-2-optimal-execution-implementation)
 
-**How to use it**: Focus on core topics:
-
-**Chapter 2: Statistical Properties of Trading Processes**
-
-- Stylised facts of high-frequency data
-- Hawkes processes for order flow
-- Realised variance and covariance
-
-**Chapter 3: Optimal Execution**
-
-- Almgren-Chriss framework
-- Dynamic programming approach
-- Extensions for stochastic liquidity
-
-**Chapter 4: Market Making**
-
-- Optimal bid-ask quoting
-- Inventory risk management
-- Competition among market makers
-
-**Chapter 5: Optimal Liquidation and Trading**
-
-- Liquidation with price impact
-- Execution games
-- Dark pools and hidden liquidity
-
-**Chapter 6: High-Frequency Trading Strategies**
-
-- Statistical arbitrage at high frequency
-- Latency arbitrage
-- Order flow toxicity
-
-**Why this matters**: Optimal execution theory quantifies tradeoff between market impact and timing risk. Rather than executing orders naïvely, optimal strategies balance urgency against price impact. Market making models explain how liquidity providers profit whilst managing inventory risk. These frameworks guide real trading algorithms.
-
-**Implementation connections**: Implement Almgren-Chriss optimal execution. Compare to TWAP and VWAP benchmarks. Estimate cost functions from data. Build limit order book simulator and test market making strategies. Theory becomes concrete through implementation.
-
-**Common difficulties**: The optimal control mathematics proves challenging initially. Focus first on simpler models (Almgren-Chriss with constant coefficients) before attempting extensions with stochastic volatility and liquidity. Implement and test simple versions before adding complexity.
+For Task 9, use Section 4.3 to follow how prices and depth change in the order book. Read Chapter 10 when you are ready to explain the effect of inventory and adverse selection on a market maker's quotes. Chapter 5 develops the optimal control methods used in these models. [Order book exercise](#exercise-3-limit-order-book-simulation)
 
 ## Supplementary Resources
 
 ### Trading and Exchanges: Market Microstructure for Practitioners (Larry Harris)
 
-**Purpose**: Practitioner-oriented overview of market structure, trading mechanisms, and institutional details. Less mathematical than O'Hara, more focused on how markets actually operate.
+Use Chapters 4 and 6 to decide how an order changes the book and when it can execute. Write down what happens if the best quote has less depth than your order needs. Use Chapter 21 to relate the resulting execution prices to a measure of trading costs. [Oxford contents](https://academic.oup.com/book/52292)
 
-**Key topics**:
+### The Microstructure Approach to Exchange Rates (Richard K. Lyons)
 
-- Order types and trading instructions
-- Market design and regulation
-- Transaction cost measurement for practitioners
-- Market manipulation and gaming
-
-**When to use**: For understanding institutional details and practical trading considerations. Complements theoretical texts with real-world context. Excellent reference when encountering unfamiliar order types or market structures.
-
-### The Microstructure of Foreign Exchange Markets (Richard Lyons)
-
-**Purpose**: Develops dealer-driven market microstructure model specifically for FX markets. While predating electronic trading dominance, provides valuable framework for understanding order flow and price discovery in OTC markets.
-
-**Key contributions**:
-
-- Order flow as driver of exchange rates
-- Hot potato trading among dealers
-- Portfolio shifts and currency returns
-- Relationship between macro news and microstructure
-
-**When to use**: When working with FX markets specifically or studying OTC market structure. Order flow analysis pioneered in FX literature now applies broadly across markets.
+Why might dealer trades help explain movements in exchange rates? Read Chapters 2 and 3 for order-flow information and the institutional setting. Use Chapter 5 to consider what you could measure with trades from one dealer or venue. State whose orders your data cover and what that limits you to saying about price discovery. [MIT Press contents](https://doi.org/10.7551/mitpress/4602.001.0001)
 
 ### High-Frequency Trading: A Practical Guide to Algorithmic Strategies and Trading Systems (Irene Aldridge)
 
-**Purpose**: Practitioner perspective on HFT strategies, infrastructure requirements, and risk management. More applied than Cartea et al., with emphasis on implementation details.
-
-**Key topics**:
-
-- Technology infrastructure for HFT
-- Data feeds and processing
-- Strategy monitoring and risk controls
-- Regulatory considerations
-
-**When to use**: When implementing trading systems and need guidance on practical considerations beyond mathematical models. Addresses questions academic texts often ignore (how to handle exchange outages? when to shut down strategies?).
+Use Chapters 3–5 of the second edition to connect orders and limit order books to the data you need for a cost estimate. For one proposed measure, list which inputs come from the feed and which you would have to infer. [Wiley contents](https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/trading-13fi4/high-frequency-trading-978-1-118-34350-0)
 
 ### Empirical Asset Pricing: The Cross Section of Stock Returns (Turan Bali, Robert Engle & Scott Murray)
 
-**Purpose**: While primarily about asset pricing, Chapter 3 covers liquidity measures and microstructure extensively, connecting microstructure to cross-sectional return predictability.
-
-**Key sections**:
-
-- Liquidity measures (Amihud, Roll, effective spread)
-- Liquidity risk and asset pricing
-- Testing liquidity models empirically
-- High-frequency measures
-
-**When to use**: When studying relationship between microstructure/liquidity and asset prices. Provides cross-sectional perspective complementing time-series microstructure analysis.
+Use Chapter 13 if your question is whether liquidity helps explain differences in returns across stocks. Start in Section 13.1 with the measurement choices and follow one measure into the portfolio sorts or regressions in Section 13.5. Explain how the unit and time horizon of the measure differ from a spread estimated trade by trade. [Wiley contents](https://www.wiley-vch.de/en/areas-interest/finance-economics-law/empirical-asset-pricing-978-1-118-09504-1)
 
 ## Foreign Exchange Microstructure: Specific Considerations
 
@@ -212,7 +54,7 @@ FX markets present distinctive microstructure features:
 
 **Institutional structure**: Market operates 24 hours across time zones. Different trading venues and platforms fragment liquidity. Electronic trading increasingly dominant but voice broking persists for large orders.
 
-**Customer order flow**: Large heterogeneity in customer types (corporates hedging, asset managers rebalancing, speculators). Customer order flow predicts short-run returns due to information content and price pressure.
+**Customer order flow.** The orders you observe may come from firms hedging, asset managers rebalancing or traders taking new positions. Record the customers and venues your sample covers. If signed volume predicts returns over your horizon, consider what the design can tell you about price pressure and information.
 
 **Carry trade dynamics**: Popular strategy of borrowing low-yield currencies and investing in high-yield currencies creates systematic flow patterns and correlation structure.
 
@@ -226,9 +68,14 @@ For students focusing on FX:
 
 ## Check the execution assumptions
 
-**Illustration.** Consider a synthetic buy at £100.02 when the bid is £99.98 and the ask is £100.02. Five minutes later the midpoint is £100.01. Calculate the quoted, effective and realised spreads in pounds per share using the two-sided spread convention.
+Start with the execution price $p$, the quote midpoint just before execution $m_0$, and the midpoint $m_h$ at a stated horizon after the trade. Prices are in pounds per share. Use a trade sign $q$ of +1 for a buyer-initiated trade and −1 for a seller-initiated trade. Use the two-sided scale for each spread measure.
 
-The quoted spread is £0.04. For the buy, the effective spread is twice the difference between the execution price and the initial midpoint, giving £0.04. The realised spread uses twice the difference between the execution price and the later midpoint, giving £0.02. The remaining £0.02 comes from twice the change in the midpoint over the five-minute horizon. Use the opposite trade sign for a sell. Check this arithmetic on one matched trade and quote before aggregating across trades. [Transaction cost exercise](#exercise-1-measuring-transaction-costs)
+- **Quoted spread** is the pre-trade ask less the pre-trade bid.
+- **Effective spread** is $2q(p-m_0)$. It measures the execution price against the initial midpoint.
+- **Realised spread** is $2q(p-m_h)$. It measures the execution price against the later midpoint.
+- **Signed midpoint movement**, often called the price-impact component, is $2q(m_h-m_0)$. The realised spread and this component add up to the effective spread. This decomposition alone does not establish how much the trade caused the midpoint to move.
+
+**Illustration.** Consider a synthetic buy at £100.02 when the bid is £99.98 and the ask is £100.02. Five minutes later the midpoint is £100.01. The quoted spread is £0.04 per share and the effective spread is twice £0.02, also £0.04. The realised spread is twice £0.01, or £0.02. The midpoint rose by £0.01, giving a £0.02 midpoint component on the same scale. Work through the sell in the exercise and see what happens when the midpoint rises after a sale. [Transaction cost exercise](#exercise-1-measuring-transaction-costs)
 
 For execution, use the spread, available depth and any actual fills to decide how to model the price and quantity a strategy could have traded. Show how results change when you vary order size, delay or the treatment of partially filled orders.
 
@@ -269,11 +116,11 @@ Choose the data for the measure. For spreads you need time-stamped trades and qu
 **Estimation approaches**:
 
 - **Empirical measurement**: Use actual execution data to estimate costs as function of trade size, volatility, and market conditions
-- **Effective spread**: Measure price relative to midpoint before and after trade
+- **Trade and quote measures** use the initial midpoint for effective spread and a fixed later midpoint for realised spread. Calculate both with the side and scale used in the [worked example](#check-the-execution-assumptions).
 - **Implementation shortfall**: Compare execution price to decision price
 - **Price impact models**: Estimate temporary and permanent impact components
 
-**Conservative assumptions**: Always err on side of higher costs. Backtests with optimistic cost assumptions mislead.
+Show how the result changes over plausible costs for the size and liquidity of your trades. Report the cost at which the strategy's apparent advantage disappears if it falls inside that range.
 
 ### Execution Algorithms
 
@@ -330,56 +177,67 @@ Choose the data for the measure. For spreads you need time-stamped trades and qu
 
 ### Exercise 1: Measuring Transaction Costs
 
-Implement transaction cost measures using TAQ data:
+Does the same move in the quote midpoint have the same effect on realised spread for a buy and a sell? Begin with these synthetic records for one security on one day. All times use the same clock and all prices are in pounds per share. The trade side is supplied.
 
-```python
-def transaction_cost_analysis(trades, quotes):
-    """
-    Compute transaction cost measures from trades and quotes.
-    
-    Parameters:
-    trades: DataFrame with trade prices, sizes, directions, timestamps
-    quotes: DataFrame with bid/ask quotes and sizes at each timestamp
-    
-    Returns:
-    effective_spread: Price relative to midpoint at trade time
-    realised_spread: Price relative to midpoint 5 minutes later
-    price_impact: Signed midpoint change at the stated horizon, on the spread scale
-    """
-    # Your implementation here
-    pass
-```
+| Trade time | Side | Execution price |
+|---|---|---:|
+| 10:00:00 | Buy | 100.02 |
+| 10:10:00 | Sell | 99.98 |
 
-Tasks:
+| Quote time | Bid | Ask |
+|---|---:|---:|
+| 09:59:59 | 99.98 | 100.02 |
+| 10:05:00 | 99.99 | 100.03 |
+| 10:09:59 | 99.98 | 100.02 |
+| 10:15:00 | 99.99 | 100.03 |
 
-- Download TAQ data for liquid equities
-- Classify trade direction using Lee-Ready algorithm
-- Compute effective spreads, realised spreads, and price impact
-- Investigate how costs vary with trade size
-- Examine intraday patterns in transaction costs
-- Compare costs across securities with different characteristics
+For each trade, take the last quote strictly before the trade as the initial quote. Take the last quote at or before five minutes after the trade as the horizon quote. Each horizon in this example has an exact quote. Keep the two quote timestamps in your output so you can check the matches. Report the quoted, effective and realised spreads and the signed midpoint movement. Check the decomposition for both trades before aggregating.
+
+<details>
+<summary>Worked check</summary>
+
+| Side | Quoted spread | Effective spread | Realised spread | Signed midpoint movement |
+|---|---:|---:|---:|---:|
+| Buy | £0.04 | £0.04 | £0.02 | £0.02 |
+| Sell | £0.04 | £0.04 | £0.06 | −£0.02 |
+
+The sell executes two pence below the initial midpoint and three pence below the later midpoint. Multiplying those price differences by −2 gives the effective and realised spreads. Now keep the execution fixed and change only the final quote to £99.97 bid and £100.01 ask. Predict the realised spread before recalculating it. It falls to £0.02 because the midpoint movement changes sign.
+
+</details>
+
+When you move to an empirical sample, check access to trades and quotes, such as NYSE TAQ. Set rules for same-time records, stale or missing matches and trade direction before calculating spreads. If the feed lacks trade direction, document how you infer it and check how sensitive your results are to that rule. Then compare spreads across trade sizes or times of day and report how many trades you could match.
 
 ### Exercise 2: Optimal Execution Implementation
 
-Implement Almgren-Chriss optimal execution:
+How much sooner should you trade when you are concerned about prices moving during execution? Begin with four equal intervals and a parent order to sell 1,000 shares. In this synthetic benchmark, assume zero drift and model costs with only temporary impact. With the same positive cost coefficient in each interval and zero timing-risk penalty, the objective is proportional to the sum of squared shares traded. Compare an even schedule with sales of 400, 300, 200 and 100 shares. Which has the smaller sum? Then introduce a positive timing-risk penalty and compare the two schedules under the same impact assumptions.
+
+<details>
+<summary>Worked check</summary>
+
+The even schedule sells 250 shares per interval and gives a sum of 250,000 shares squared. The front-loaded alternative gives 300,000 shares squared. To convert either sum to pounds, multiply by the common impact coefficient in pounds per share squared. With equal coefficients and a fixed total quantity, the even schedule minimises the sum because any difference between one interval's quantity and 250 shares adds squared deviations to the objective.
+
+</details>
+
+Use the outline below to specify an Almgren–Chriss model before implementing it. [Almgren and Chriss (2001)](https://doi.org/10.21314/JOR.2001.041)
 
 ```python
-def almgren_chriss_execution(X, T, sigma, eta, gamma, kappa):
+def almgren_chriss_execution(X, T, n_intervals, sigma, eta, gamma, risk_aversion):
     """
     Compute optimal execution schedule following Almgren-Chriss.
     
     Parameters:
     X: Total shares to execute
-    T: Time horizon (in minutes or other units)
-    sigma: Volatility of asset
+    T: Total time in the time unit used to calibrate the model
+    n_intervals: Number of equal execution intervals
+    sigma: Price volatility in pounds per share per square root of the time unit
     eta: Temporary impact parameter
     gamma: Permanent impact parameter
-    kappa: Risk aversion parameter
+    risk_aversion: Penalty weight on the variance of execution cost
     
     Returns:
-    schedule: Optimal trading trajectory
-    expected_cost: Expected execution cost
-    expected_variance: Variance of execution cost
+    schedule: Shares executed in each interval
+    expected_cost: Expected execution cost in pounds
+    expected_variance: Variance of execution cost in pounds squared
     """
     # Your implementation here
     pass
@@ -396,7 +254,16 @@ Tasks:
 
 ### Exercise 3: Limit Order Book Simulation
 
-Build order book simulator to test market making strategies:
+Build a small order book before adding a market-making rule. In a synthetic book, suppose there are 30 shares offered at £100.02 and 50 shares at £100.03. Send a market buy for 50 shares and check that it fills 30 shares at the first price and 20 at the second. The average fill is £100.024, and 30 shares remain at the second price. Change only the size of the first queue to 10 shares and predict the average fill price. Keep price priority, timestamps and the fill rule explicit when you add orders at the same price.
+
+<details>
+<summary>Check the changed queue</summary>
+
+The order fills 10 shares at £100.02 and 40 at £100.03. Its average fill price is £100.028 and 10 shares remain at £100.03. With fewer shares available at the best ask, more of the order has to trade at the higher price.
+
+</details>
+
+Use the starter class to represent those events.
 
 ```python
 class LimitOrderBook:
@@ -458,9 +325,8 @@ def realised_measures(prices, timestamps, method='5min', noise_robust=True):
     noise_robust: Whether to apply noise-robust corrections
     
     Returns:
-    realised_volatility: Annualised volatility estimate
-    realised_variance: Variance (in return units)
-    confidence_interval: Bootstrap confidence interval
+    realised_volatility: Square root of the session variance, in decimal return units
+    realised_variance: Session variance in squared decimal return units
     """
     # Your implementation here
     pass
@@ -474,7 +340,7 @@ Tasks:
 - Implement pre-averaging estimator
 - Compare estimates across methods
 - Investigate signature plots (variance vs. sampling frequency)
-- Validate against model-based volatility estimates (GARCH)
+- Compare realised variance with a GARCH variance forecast for the same horizon. Explain what each measure uses and where price noise could change the comparison.
 
 ### Exercise 5: Order Flow Analysis
 

@@ -8,11 +8,11 @@ The four phases give an indicative twelve-month plan for self-study. For each ta
 
 Begin with the return and rebalancing check in the quick start, then check the variance of a two-asset portfolio as you prepare for optimisation. Use Strang to work through vectors, projections and matrix decompositions as you calculate portfolio risk. Use Resnick to study expectation and convergence alongside simulation. Read Shreve on probability spaces and conditional expectation when you are ready for continuous-time models. Use McKinney to organise price data in pandas and consult Slatkin as you turn repeated notebook steps into functions. [Mathematics](resources/mathematical-foundations.md) · [Programming](resources/programming-practices.md)
 
-1. **Portfolio returns and performance.** Compare equal-weighted and value-weighted equity portfolios. For a historical index replication, use membership and weights available at each date. If you have only a fixed list of assets, report the result for that sample and explain how its selection limits the comparison. Document corporate actions and missing observations, then report rolling volatility and Sharpe ratios with their frequency and assumptions.
+1. **Portfolio returns and performance.** Compare equal-weighted and value-weighted equity portfolios. Start with the same assets and returns under both weighting rules. For value weights, use market capitalisations available when you set the weights. A historical index replication also calls for membership available at each date. If you have only prices for a fixed list, use equal or specified weights for your first comparison and state what further data you need for the value-weighted version. Document corporate actions and missing observations, then report rolling volatility and Sharpe ratios with their frequency and assumptions.
 2. **Mean–variance optimisation.** Build an efficient frontier and compare it under long-only and leverage constraints. Change the estimated means or covariance matrix and show how the weights respond. Compare a simple case with a library implementation.
-3. **GARCH estimation.** Fit a GARCH(1,1) model to equity index returns by maximum likelihood. Compare your estimates with a library using the same return scaling, mean specification and innovation distribution. Investigate any difference before using the model to forecast.
+3. **GARCH estimation.** Fit a GARCH(1,1) model to equity index returns by maximum likelihood. Compare your estimates with a library using the same return scaling, mean specification, innovation distribution and initial variance. Investigate any difference before using the model to forecast.
 
-Before moving on, hand-check one portfolio return using the weights known at the start of that period. Show what changed when you altered a data or modelling choice. [Return check](QUICKSTART.md#check-one-calculation-by-hand) · [Covariance check](resources/mathematical-foundations.md#check-the-mathematics-in-a-small-case)
+Before moving on, hand-check one portfolio return using the weights known at the start of that period. Show what changed when you altered a data or modelling choice. [Start each foundation task](exercises/README.md#phase-1-practice)
 
 ## Phase 2: Econometric methods (months 4–6)
 
@@ -20,9 +20,9 @@ Distinguish a forecasting question from a causal question. Tsay gives you models
 
 4. **Volatility forecasts.** Compare GARCH, exponential GARCH and GJR-GARCH forecasts for several assets. Hold the forecast horizon and evaluation sample fixed. Choose a volatility proxy and loss function, such as QLIKE with an appropriate proxy, and explain what the comparison can establish.
 5. **Cointegration and pairs trading.** Test whether a pair of securities has a stable long-run relationship. Form the rule on a training period, test it on later observations and state the costs, rebalancing dates and risk limits. Explain separately what the cointegration test says and what the trading result says.
-6. **Regularised return prediction.** Compare ridge, lasso and elastic net with ordinary least squares. Use time-ordered validation for tuning and a later test sample for evaluation. Explain how the coefficients and forecast errors change across specifications.
+6. **Regularised return prediction.** Compare ridge, lasso and elastic net with ordinary least squares. Use time-ordered validation for tuning and a later test sample for evaluation. When several assets share a forecast date, keep those rows together when you split the data. At each fitting date, use outcomes already observed and fit any scaling within the training data. Compare forecast errors on the same test rows.
 
-Before moving on, give a timeline that separates fitting, tuning and evaluation on later data. Say what the forecast comparison measures. If you also make a causal claim, state the identifying assumption and explain which parts of it the data can help you assess. [Comparison and inference](resources/econometric-methods.md#what-your-comparison-can-establish)
+Before moving on, give a timeline that separates fitting, tuning and evaluation on later data. Say what the forecast comparison measures. If you also make a causal claim, state the identifying assumption and explain which parts of it the data can help you assess. [Start each econometrics task](exercises/README.md#phase-2-practice) · [Comparison and inference](resources/econometric-methods.md#what-your-comparison-can-establish)
 
 ## Phase 3: Market microstructure (months 7–9)
 
@@ -32,7 +32,7 @@ A strategy trades at prices shaped by spreads, available depth and the response 
 8. **Optimal execution.** Implement the Almgren–Chriss model and compare it with schedules based on time or market volume. Show how the comparison changes with order size and assumptions about impact.
 9. **Order book simulation.** Build a small limit order book and test a market-making rule. Measure inventory exposure and investigate how fill assumptions and adverse selection affect simulated results.
 
-Before moving on, reproduce the three spread measures on one trade. Check whether your data support the timestamps, trade direction and quote depth you need. State which costs come from observed trades or quotes and which enter through a modelling assumption. [Spread check and execution assumptions](resources/market-microstructure.md#check-the-execution-assumptions)
+Before moving on, reproduce the three spread measures on one trade. Check whether your data support the timestamps, trade direction and quote depth you need. State which costs come from observed trades or quotes and which enter through a modelling assumption. [Start each microstructure task](exercises/README.md#phase-3-practice)
 
 ## Phase 4: Advanced applications (months 10–12)
 
@@ -41,6 +41,8 @@ Bring prediction, portfolio construction and trading costs into one study. Read 
 1. **Systematic equity strategy.** Define a factor signal, portfolio rule and benchmark. Fix the evaluation design, record the alternatives you try and show whether the result survives transaction costs and changes in assumptions.
 2. **Microstructure study.** Formulate a question you can answer with trades, quotes or order book data you can access. Explain what the design identifies, quantify uncertainty and report the result in a short paper or technical report.
 3. **Reproducible research pipeline.** Build a workflow from data acquisition through backtesting to reporting. Give a reader the inputs, dependencies and commands needed to reproduce the result. Ask a second person to rerun it and document any discrepancies.
+
+Choose one project and complete its first output before you extend it. [Start your project](exercises/README.md#phase-4-projects)
 
 ## Assess your work
 

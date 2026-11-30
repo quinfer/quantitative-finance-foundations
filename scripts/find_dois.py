@@ -1,13 +1,10 @@
 """
-Utility script to look up DOIs (and canonical URLs) for the core papers listed in
-`papers/bibliography.csv` using the Crossref API, with a light human-in-the-loop
-confirmation step.
+Look up possible DOIs for a bibliography using the Crossref API. Review each
+match before accepting it.
 
 USAGE (from repo root):
 
-    python scripts/find_dois.py \
-        --bib papers/bibliography.csv \
-        --out papers/dois.csv
+    python scripts/find_dois.py --bib papers/example-bibliography.csv --out papers/dois.csv
 
 You will be shown 0–N candidate matches per paper and asked to confirm the correct DOI.
 Confirmed mappings are written to the output CSV for later use (e.g. to enrich
@@ -32,6 +29,7 @@ from urllib.parse import urlencode
 
 
 CROSSREF_API_URL = "https://api.crossref.org/works"
+EXAMPLE_BIBLIOGRAPHY = "papers/example-bibliography.csv"
 
 
 @dataclass
@@ -166,7 +164,11 @@ def write_dois(path: str, rows: List[dict]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lookup DOIs for core bibliography via Crossref.")
-    parser.add_argument("--bib", default="papers/bibliography.csv", help="Path to bibliography CSV.")
+    parser.add_argument(
+        "--bib",
+        default=EXAMPLE_BIBLIOGRAPHY,
+        help="Path to bibliography CSV (default: %(default)s, from the repository root).",
+    )
     parser.add_argument(
         "--out",
         default="papers/dois.csv",
@@ -180,7 +182,13 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    citations = load_bibliography(args.bib)
+    try:
+        citations = load_bibliography(args.bib)
+    except FileNotFoundError:
+        parser.error(
+            f"Bibliography file {args.bib!r} was not found. Run from the repository root "
+            f"to use {EXAMPLE_BIBLIOGRAPHY}, or pass the path to your CSV with --bib."
+        )
     results: List[dict] = []
 
     print(f"Loaded {len(citations)} citations from {args.bib}")

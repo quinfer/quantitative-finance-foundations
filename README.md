@@ -5,7 +5,7 @@ A trading rule can look profitable because you chose it after seeing the returns
 ## Working through the curriculum
 
 1. **Check a return by hand.** Compare rebalancing with buy and hold using two assets and three closes, then run the same calculation in Python. [Quick start](QUICKSTART.md)
-2. **Choose the task for your phase.** Pair the task with a reading or worked lab. Use the exercise index to find where to practise and what you need to start. [Curriculum](CURRICULUM.md) · [Exercise index](exercises/README.md)
+2. **Choose the task for your phase.** Find its first check in the exercise index. Do that calculation before you move to the full task, and use the suggested reading or lab when you need to settle a choice about the method. [Curriculum](CURRICULUM.md) · [Exercise index](exercises/README.md)
 3. **Explain a result someone else can reproduce.** Keep the data decisions, timing and benchmark beside your code. When reading a paper, choose one result you can trace to its inputs and method. If you use different data, explain how the resulting comparison changes. [Reading and replication guide](papers/essential-readings.md#implementation-and-replication-strategy)
 
 ## Where to start
@@ -30,7 +30,7 @@ Work through the pairs that fill gaps in your preparation. Then use the economet
 
 - [Resources](resources/) contains annotated readings on mathematics, econometrics, market microstructure, programming and advanced topics.
 - The [annotated reading list](papers/essential-readings.md) connects research papers to the curriculum and suggests results to reproduce.
-- The [curriculum](CURRICULUM.md) contains the tasks and projects. The [repository status](STATUS.md) describes the standalone exercises and worked examples still to be developed.
+- [Worked implementations](implementations/) takes you from the first return calculation to a runnable test. The [repository status](STATUS.md) shows where to find worked material and where to expect starter code.
 
 ## Contributing and feedback
 

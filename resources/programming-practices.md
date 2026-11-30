@@ -4,7 +4,7 @@ A notebook can produce a plausible return series even when the input dates are r
 
 ## Preparation
 
-Run the quick-start example on its three closes. Next put those prices in a dated table and get the same £105.00 result from pandas. Use a test with the same expected value when you move the calculation into a function. Add a case with out-of-order dates and decide whether your function should sort the input or refuse it. [Quick-start calculation](../QUICKSTART.md#check-one-calculation-by-hand)
+Run the quick-start example on its three closes. Next put those prices in a dated table and get the same £105.00 result from pandas. Use the £105.00 result to check your function. Then reverse the dates and decide whether your version should sort the table or refuse it. [Quick-start calculation](../QUICKSTART.md#check-one-calculation-by-hand) · [First test](#run-your-first-test)
 
 ## Core Resources
 
@@ -19,134 +19,36 @@ Use the third edition alongside one dated price file. Select the sections you ne
 
 ### Effective Python (Brett Slatkin)
 
-**What it provides**: Best practices for writing clear, maintainable, and performant Python code. Covers language features, common pitfalls, and professional development practices.
-
-**How to use it**: Work through items systematically, implementing examples:
-
-**Items 1-10: Pythonic Thinking**
-
-- Prefer enumerate over range
-- Use zip to process iterables in parallel
-- Avoid else blocks after for and while loops
-- Prevent repetition with assignment expressions
-
-**Items 11-20: Lists and Dictionaries**
-
-- Know how to slice sequences
-- Prefer catch-all unpacking over slicing
-- Sort by complex criteria using key parameter
-- Be cautious when iterating over dictionaries during modification
-
-**Items 21-30: Functions**
-
-- Prefer raising exceptions over returning None
-- Know how closures interact with variable scope
-- Reduce visual noise with variable positional arguments
-- Provide optional behavior with keyword arguments
-- Use None and docstrings to specify dynamic default arguments
-
-**Items 31-40: Classes and Interfaces**
-
-- Compose classes instead of nesting many levels of built-in types
-- Accept functions instead of classes for simple interfaces
-- Use @classmethod polymorphism to construct objects generically
-- Initialize parent classes with super
-
-**Items 41-50: Metaclasses and Attributes**
-
-- Consider @property instead of refactoring attributes
-- Use descriptors for reusable property logic
-- Use __getattr__, __getattribute__, and __setattr__ for lazy attributes
-
-**Items 51-60: Concurrency and Parallelism**
-
-- Use subprocess to manage child processes
-- Use threads for blocking I/O, avoid for parallelism
-- Achieve true parallelism with multiprocessing
-- Understand differences between threading and multiprocessing
-
-**Items 61-70: Robustness and Performance**
-
-- Take advantage of each module type
-- Use virtual environments for isolated dependencies
-- Write docstrings for every function, class, and module
-- Consider interactive debugging with pdb
-
-**Why this matters**: Clean, well-organised code is easier to debug, test, and maintain. Following Python best practices makes code more readable to collaborators and future self. Performance considerations matter when processing large datasets.
-
-**Implementation connections**: Apply these practices when implementing econometric methods, portfolio optimisation, or trading algorithms. Refactor existing code to follow best practices. Observe how code becomes clearer and easier to work with.
+Use the third edition when you turn several notebook cells into a function. Start with Chapter 3 on loops and iterators. Try its paired iteration ideas on consecutive closes. What happens when you give the function a closing price for one asset and omit the other? Use Chapter 5 on functions to decide how to report that input error. If you revisit the design later, use Chapter 7 to consider whether a small function or a class gives the caller a clearer interface. [Author’s third-edition contents](https://effectivepython.com/)
 
 ### Python for Finance (Yves Hilpisch)
 
-**Purpose**: Comprehensive guide to Python for financial applications, covering derivatives pricing, risk management, and algorithmic trading.
+Use the second edition after your first portfolio check.
 
-**Key chapters**:
+- **Chapters 4, 5 and 7.** Use NumPy and pandas to organise prices, then plot the resulting series. Keep the dates on the plot so you can trace a change to the input.
+- **Chapters 8 and 9.** Read the time series and input/output sections when loading a price file. Reproduce one rolling statistic by hand before running it on the whole sample.
+- **Chapters 11–13.** Consult the mathematical tools for optimisation, the simulation examples and the portfolio optimisation section when you extend your risk calculation.
+- **Chapters 17–21.** Follow the valuation, simulation and calibration material for a derivatives project. Begin by pricing one contract under assumptions you can state.
 
-- Chapter 4-5: Data structures and visualization for finance
-- Chapter 8-9: Financial time series and input/output operations
-- Chapter 11-12: Statistical analysis and stochastics simulation
-- Chapter 13-15: Portfolio valuation, derivatives analytics, and volatility options
-
-**When to use**: After establishing pandas and Python fundamentals. Hilpisch provides financial domain applications demonstrating how to combine tools into complete solutions. Examples include Monte Carlo simulation, option pricing, and risk calculations.
-
-**Implementation focus**: Implement pricing engines, risk calculations, and portfolio analytics. Compare implementations to established libraries (QuantLib). Build intuition for computational finance.
+[Publisher’s second-edition contents and time series preview](https://www.oreilly.com/library/view/python-for-finance/9781492024323/ch08.html)
 
 ## Supplementary Resources
 
 ### Clean Code (Robert C. Martin)
 
-**Purpose**: Language-agnostic principles for writing maintainable code. Whilst examples use Java, principles apply universally.
+In the first edition, start with Chapters 2 and 3 on names and functions. Try the ideas on a short return calculation. Can a reader tell from the name or signature whether the input is a price, a simple return or a wealth index? Read Chapter 7 when deciding how to handle a missing value, or Chapter 9 when revising the tests. The examples use Java, so carry the design question over to your Python code. [Publisher’s first-edition contents](https://www.informit.com/store/clean-code-a-handbook-of-agile-software-craftsmanship-9780132350884)
 
-**Key chapters**:
+### Test-Driven Development with Python (Harry Percival)
 
-- Chapter 2-3: Meaningful names and functions
-- Chapter 6-7: Objects and data structures, error handling
-- Chapter 10: Classes and organisation
-- Chapter 13: Concurrency
-- Chapter 17: Smells and heuristics
-
-**When to use**: After establishing Python competency. Martin's principles help write code that remains maintainable as projects grow complex. Particularly valuable for larger projects or collaborative work.
-
-### Test-Driven Development in Python (Harry Percival)
-
-**Purpose**: Comprehensive guide to test-driven development and building robust applications with automated testing.
-
-**Key topics**:
-
-- Unit testing fundamentals with pytest
-- Test-driven development workflow
-- Integration testing and mocking
-- Continuous integration
-- Testing data science code
-
-**When to use**: When building trading systems, portfolio analytics, or any code where correctness matters critically. Testing proves essential for production systems but also valuable for research code—tests prevent regressions when refactoring.
+Read Chapters 2–4 of the third edition alongside the first test below. The book works through a web application. Follow how the author uses Python’s `unittest` and how a failed test guides the next edit. Transfer that sequence to the £105 portfolio calculation with an expected output you can check before writing the function. [Author’s open third edition](https://www.obeythetestinggoat.com/pages/book.html) · [First test](#run-your-first-test)
 
 ### Fluent Python (Luciano Ramalho)
 
-**Purpose**: Deep dive into Python language features and idioms. Covers advanced topics enabling sophisticated implementations.
-
-**Key sections**:
-
-- Part II: Functions as objects (decorators, closures)
-- Part III: Object-oriented idioms (protocols, operator overloading)
-- Part IV: Control flow (context managers, coroutines, async)
-- Part V: Metaprogramming
-
-**When to use**: After establishing fundamental Python proficiency. Ramalho covers advanced features useful for sophisticated financial applications but not necessary initially.
+Use the second edition when a specific design question comes up. Chapter 7 shows how to pass functions as arguments. Try this when comparing two trading rules through the same evaluation function. Chapter 13 covers interfaces and protocols and Chapter 17 covers iterators and generators. Consult those chapters when you need simulations to share an interface or your data to arrive one observation at a time. [Publisher’s second-edition contents](https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/)
 
 ### Python Packages (Tomas Beuzen & Tiffany Timbers)
 
-**Purpose**: Guide to creating, documenting, and distributing Python packages. Essential for sharing code and building reusable libraries.
-
-**Key topics**:
-
-- Package structure and organisation
-- Documentation with Sphinx
-- Testing and continuous integration
-- Publishing to PyPI
-- Versioning and releases
-
-**When to use**: When creating reusable code for distribution to colleagues or open-source community. Converts scripts into proper packages others can install and use.
+When someone needs to install your code, use Chapters 3 and 4 to organise a package, then Chapter 5 to set up a test they can run. Chapter 6 covers documentation, Chapter 7 releasing and versioning, and Chapter 8 continuous integration and deployment. Start with the command a new user should be able to run and the result it should produce. [Authors’ open book](https://py-pkgs.org/)
 
 ## Version Control with Git
 
@@ -235,118 +137,117 @@ git tag v1.2.0-transaction-costs
 
 ## Testing Quantitative Finance Code
 
-Testing proves particularly important for financial code where errors can be costly. Multiple testing strategies complement each other:
+Which error would your test catch? Start with returns and wealth from a calculation you can reproduce by hand. Then check what happens when you connect that calculation to a portfolio or backtest.
+
+### Run your first test
+
+From the repository root, run the tests with Python's standard library.
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+The first example checks the two returns and £105.00 ending wealth from the quick start. The other cases check that +5% and −5% compound to a loss and that an incomplete set of prices raises an error. Read the `assertAlmostEqual` lines. Which test would catch code that treated +5% and −5% as cancelling each other? [Test code](../tests/test_portfolio_returns.py) · [Return and wealth functions](../implementations/portfolio_returns.py) · [Quick-start Python check](../QUICKSTART.md#check-it-in-python)
+
+The following templates show how to test your own implementations. Their input files and application functions come from the project you build. The first tests above run directly from this repository.
 
 ### Unit Tests
 
-Test individual functions and methods in isolation:
+Use annual expected returns and annual covariances of synthetic decimal returns. These tests assume an optimiser that returns fully invested, long-only weights and treats the target return as an equality. With two assets returning 10% and 12%, a target of 11% requires equal weights.
+
+In the three-asset case, the minimum-variance weights are 60%, 20% and 20%. They give an expected return of 9.2% and volatility of about 17.32% per year. The only long-only solution at an 8% target has 20% volatility. Check the minimum first and then test whether volatility rises as you move up the efficient branch.
 
 ```python
-import pytest
 import numpy as np
 from portfolio import markowitz_optimization
 
 
 def test_markowitz_portfolio_simple():
-    """Test Markowitz optimization on simple two-asset case."""
-    # Expected returns
+    """Compare the weights with the two-asset hand calculation."""
     mu = np.array([0.10, 0.12])
-    # Covariance matrix
     Sigma = np.array([[0.04, 0.01],
                       [0.01, 0.09]])
-    
     weights = markowitz_optimization(mu, Sigma, target_return=0.11)
-    
-    # Check weights sum to 1
-    assert np.abs(weights.sum() - 1.0) < 1e-6
-    
-    # Check portfolio return matches target
-    portfolio_return = weights @ mu
-    assert np.abs(portfolio_return - 0.11) < 1e-6
-    
-    # Check no short positions for long-only constraint
-    assert np.all(weights >= 0)
+    np.testing.assert_allclose(weights, [0.5, 0.5], rtol=0, atol=1e-6)
 
 
 def test_markowitz_portfolio_efficient_frontier():
-    """Test efficient frontier is increasing."""
+    """Check the minimum and the efficient branch above it."""
     mu = np.array([0.08, 0.12, 0.10])
     Sigma = np.array([[0.04, 0.01, 0.02],
                       [0.01, 0.09, 0.03],
                       [0.02, 0.03, 0.06]])
-    
-    targets = np.linspace(0.08, 0.12, 10)
-    stds = []
-    
+
+    expected_minimum = np.array([0.6, 0.2, 0.2])
+    minimum_return = expected_minimum @ mu
+    targets = np.linspace(minimum_return, mu.max(), 10)
+    volatilities = []
+
     for target in targets:
         weights = markowitz_optimization(mu, Sigma, target_return=target)
-        portfolio_std = np.sqrt(weights @ Sigma @ weights)
-        stds.append(portfolio_std)
-    
-    # Efficient frontier should have increasing std for increasing return
-    assert all(stds[i] <= stds[i+1] for i in range(len(stds)-1))
+        assert np.isclose(weights.sum(), 1, rtol=0, atol=1e-6)
+        assert np.all(weights >= -1e-6)
+        assert np.isclose(weights @ mu, target, rtol=0, atol=1e-6)
+        volatilities.append(np.sqrt(weights @ Sigma @ weights))
+
+    expected_volatility = np.sqrt(expected_minimum @ Sigma @ expected_minimum)
+    assert np.isclose(volatilities[0], expected_volatility, rtol=0, atol=1e-6)
+    assert np.all(np.diff(volatilities) >= -1e-6)
 ```
 
 ### Integration Tests
 
-Test that components work together correctly:
+Check that the backtest's ending wealth in pounds agrees with the decimal net simple returns after costs. With no external cash flows, each return applies to the wealth at the start of that period. For example, £100,000 × 1.05 × 0.95 is **£99,750**. Use a case with trading costs and check one fee separately. Agreement between returns and wealth can also occur when the backtest omits a fee from both series.
 
 ```python
+from math import isclose
+
+from implementations.portfolio_returns import compound_wealth
+
+
 def test_backtest_pipeline():
-    """Test complete backtest pipeline on sample data."""
-    # Load sample data
-    prices = load_test_data('sample_prices.csv')
-    
-    # Compute signals
+    """Check that net returns and wealth agree for the same periods."""
+    prices = load_test_data("sample_prices.csv")
     signals = momentum_strategy(prices, lookback=20)
-    
-    # Generate trades
     trades = signal_to_trades(signals, position_limit=0.1)
-    
-    # Execute backtest
-    results = run_backtest(prices, trades, 
-                          initial_capital=100000,
-                          transaction_cost=0.001)
-    
-    # Check results structure
-    assert 'returns' in results
-    assert 'positions' in results
-    assert 'trades' in results
-    
-    # Check accounting consistency
-    final_value = results['equity_curve'].iloc[-1]
-    total_pnl = results['returns'].sum()
-    assert np.abs(final_value - 100000 - total_pnl) < 1.0
+    initial_wealth = 100_000
+    results = run_backtest(prices, trades, initial_capital=initial_wealth,
+                           transaction_cost=0.001)
+
+    net_returns = results["returns"]
+    end_of_period_wealth = results["equity_curve"].loc[net_returns.index]
+    assert not net_returns.empty and net_returns.notna().all()
+    expected_wealth = compound_wealth(initial_wealth, net_returns)
+    assert isclose(end_of_period_wealth.iloc[-1], expected_wealth,
+                   rel_tol=0, abs_tol=0.01)
 ```
 
 ### Property-Based Tests
 
-Test that code satisfies mathematical properties:
+Use [Hypothesis](https://hypothesis.readthedocs.io/) to generate synthetic daily returns for the [Sharpe ratio function](#docstrings) below. Expressing returns and the risk-free quote in the same rescaled units leaves the ratio unchanged. When every return is the same, standard deviation is zero and the function returns `nan`. The test checks that case before comparing two finite ratios.
 
 ```python
+import numpy as np
 from hypothesis import given, strategies as st
 
 
-@given(st.lists(st.floats(min_value=-0.1, max_value=0.3), min_size=10, max_size=100))
-def test_sharpe_ratio_properties(returns):
-    """Test mathematical properties of Sharpe ratio calculation."""
-    if len(returns) < 2:
-        return
-    
+@given(st.lists(st.integers(min_value=-1000, max_value=3000), min_size=2, max_size=100))
+def test_sharpe_ratio_is_invariant_to_positive_scaling(return_basis_points):
+    returns = np.asarray(return_basis_points) / 10_000
     sharpe = calculate_sharpe_ratio(returns, risk_free_rate=0.02)
-    
-    # Sharpe ratio should be finite
-    assert np.isfinite(sharpe) or (np.std(returns) == 0)
-    
-    # Scaling returns by constant should scale Sharpe ratio
-    returns_scaled = [r * 2 for r in returns]
-    sharpe_scaled = calculate_sharpe_ratio(returns_scaled, risk_free_rate=0.04)
-    assert np.abs(sharpe_scaled - sharpe) < 0.01
+    scaled_sharpe = calculate_sharpe_ratio(2 * returns, risk_free_rate=0.04)
+
+    if np.ptp(returns) == 0:
+        assert np.isnan(sharpe) and np.isnan(scaled_sharpe)
+        return
+
+    assert np.isfinite(sharpe) and np.isfinite(scaled_sharpe)
+    np.testing.assert_allclose(scaled_sharpe, sharpe, rtol=1e-12, atol=1e-12)
 ```
 
 ### Regression Tests
 
-Ensure results don't change unexpectedly:
+Save a reference only after checking how the estimate was produced. For a GARCH model, record the return scale, likelihood, initial variance and library version. A regression test can flag a change in the calculation when you rerun it under those settings.
 
 ```python
 def test_garch_estimation_regression():
@@ -370,15 +271,7 @@ def test_garch_estimation_regression():
 
 ### Running Tests
 
-Use pytest to discover and run tests:
-
-```bash
-pytest tests/  # Run all tests
-pytest tests/test_portfolio.py  # Run specific file
-pytest -v  # Verbose output
-pytest --cov=portfolio  # Generate coverage report
-pytest -k "markowitz"  # Run tests matching pattern
-```
+Keep the standard-library command above for the repository tests. If you adopt the property-based template in your own project, install `pytest` and `hypothesis` in its environment. Put the test and its Sharpe calculation where your project can import them. Then run `python -m pytest` from that project's root.
 
 ## Code Organisation and Project Structure
 
@@ -451,60 +344,53 @@ Good documentation helps collaborators (including future self) understand code:
 
 ### Docstrings
 
-Document every public function, class, and module:
+When two Sharpe ratios differ, first check the frequency of returns, the risk-free quote and the volatility convention. This function uses a fixed risk-free quote and sample standard deviation. The square-root annualisation treats annual excess return as a sum and assumes that one-period excess returns have a stable mean and variance and are uncorrelated over time. [Sharpe on time aggregation](https://web.stanford.edu/~wfsharpe/art/sr/sr.htm)
 
 ```python
+import numpy as np
+
+
 def calculate_sharpe_ratio(returns, risk_free_rate=0.0, periods_per_year=252):
-    """
-    Calculate annualised Sharpe ratio from returns series.
-    
+    """Calculate the annualised Sharpe ratio from periodic returns.
+
     Parameters
     ----------
     returns : array-like
-        Series of returns (not cumulative)
+        One-dimensional series of finite decimal simple returns.
     risk_free_rate : float, optional
-        Annual risk-free rate for excess return calculation (default: 0.0)
+        Fixed annual risk-free quote, expressed as a decimal. Divide this
+        arithmetic quote by periods_per_year to get the per-period rate.
     periods_per_year : int, optional
-        Number of return periods per year for annualisation (default: 252 for daily returns)
-    
+        Number of observations per year (252 trading days by default).
+
     Returns
     -------
     float
-        Annualised Sharpe ratio
-    
-    Notes
-    -----
-    Sharpe ratio is computed as:
-    
-    .. math:: SR = \\frac{E[R - R_f]}{\\sigma_R} \\sqrt{n}
-    
-    where R are returns, R_f is risk-free rate, sigma_R is return standard deviation,
-    and n is number of periods per year.
-    
+        Mean excess return divided by its sample standard deviation and
+        multiplied by the square root of periods_per_year. Returns nan
+        for fewer than two observations or a constant return series.
+
     Examples
     --------
     >>> returns = [0.01, 0.02, -0.01, 0.03, 0.00]
-    >>> calculate_sharpe_ratio(returns)
-    1.789
-    
+    >>> round(calculate_sharpe_ratio(returns), 3)
+    10.04
+
     References
     ----------
     Sharpe, W. F. (1966). "Mutual Fund Performance". Journal of Business 39: 119-138.
     """
-    returns = np.asarray(returns)
-    excess_returns = returns - (risk_free_rate / periods_per_year)
-    
-    if len(excess_returns) < 2:
+    returns = np.asarray(returns, dtype=float)
+    if returns.ndim != 1 or not np.isfinite(returns).all():
+        raise ValueError("Enter a one-dimensional series of finite returns.")
+    if periods_per_year <= 0 or not np.isfinite(risk_free_rate):
+        raise ValueError("Enter a positive frequency and a finite risk-free quote.")
+    if returns.size < 2 or np.ptp(returns) == 0:
         return np.nan
-    
-    mean_excess = np.mean(excess_returns)
-    std_excess = np.std(excess_returns, ddof=1)
-    
-    if std_excess == 0:
-        return np.nan
-    
-    sharpe = (mean_excess / std_excess) * np.sqrt(periods_per_year)
-    return sharpe
+
+    mean_excess = returns.mean() - risk_free_rate / periods_per_year
+    volatility = returns.std(ddof=1)
+    return (mean_excess / volatility) * np.sqrt(periods_per_year)
 ```
 
 ### README Files
@@ -622,79 +508,66 @@ kernprof -l -v script.py
 
 ### Consider Numba for Numerical Loops
 
-For numerical code that must loop, Numba compiles Python to machine code:
+Drawdown measures the fraction of wealth lost since its previous peak. Pass an array of portfolio values in pounds or a wealth index starting at 1. Include the starting value and assume there are no external cash flows. For example, a cumulative return of 5% corresponds to index wealth of 1.05. Use `1 + cumulative_returns` to prepare a decimal cumulative-return series for this calculation.
+
+Check the result before comparing speed. If you use the optional Numba version, install `numba` in your project environment. The same function runs with NumPy alone if you remove the `@njit` decorator and the Numba import.
 
 ```python
-from numba import jit
+import numpy as np
+from numba import njit
 
 
-@jit(nopython=True)
-def calculate_drawdowns(cumulative_returns):
-    """Calculate drawdowns using compiled code for speed."""
-    n = len(cumulative_returns)
-    drawdowns = np.zeros(n)
-    peak = cumulative_returns[0]
-    
-    for i in range(n):
-        if cumulative_returns[i] > peak:
-            peak = cumulative_returns[i]
-        drawdowns[i] = (cumulative_returns[i] - peak) / peak
-    
+@njit
+def calculate_drawdowns(wealth):
+    """Return decimal drawdowns for a one-dimensional wealth series."""
+    if wealth.size == 0 or wealth[0] <= 0:
+        raise ValueError("Include a positive starting value.")
+    if not np.isfinite(wealth).all() or np.any(wealth < 0):
+        raise ValueError("Enter finite, non-negative wealth values.")
+
+    drawdowns = np.empty(wealth.size)
+    peak = wealth[0]
+    for i in range(wealth.size):
+        peak = max(peak, wealth[i])
+        drawdowns[i] = wealth[i] / peak - 1
     return drawdowns
+
+
+wealth = np.array([1.0, 1.05, 0.9975])
+np.testing.assert_allclose(calculate_drawdowns(wealth), [0.0, 0.0, -0.05])
 ```
 
 ## Implementation Exercises
 
 ### Exercise 1: Build Modular Backtesting Framework
 
-Create well-organised backtesting system:
+Start with £100,000, no cash flows and two synthetic gross returns of +5% and −5%. Check that ending wealth is £99,750 before adding fees. Now deduct a £10 fee after the first period's gain and leave the second period's return unchanged. The second period starts at £104,990. It ends at £99,740.50. Explain why the change in ending wealth differs from the fee.
+
+Build the accounting test around those two expected values. Then connect the test to your own signal and trade functions. This starter class reports unfinished methods as errors.
 
 ```python
 # src/backtesting/engine.py
 class Backtester:
     """Backtesting engine for trading strategies."""
-    
+
     def __init__(self, initial_capital, transaction_cost):
-        """Initialize backtester."""
-        pass
-    
+        self.initial_capital = initial_capital
+        self.transaction_cost = transaction_cost
+
     def run(self, prices, signals):
-        """Execute backtest."""
-        pass
-    
+        """Run one backtest with the stated signal and trade dates."""
+        raise NotImplementedError("Add the trading and accounting steps.")
+
     def get_results(self):
-        """Return results dictionary."""
-        pass
-
-
-# tests/test_backtesting.py
-def test_backtester_accounting():
-    """Test accounting consistency."""
-    pass
-
-
-# scripts/run_backtest.py
-if __name__ == '__main__':
-    # Load configuration
-    # Load data
-    # Run backtest
-    # Generate report
-    pass
+        """Return the trades, net returns and wealth path."""
+        raise NotImplementedError("Return the results from a completed run.")
 ```
 
-Tasks:
-
-- Implement modular backtesting engine
-- Write comprehensive tests
-- Add configuration file support
-- Create executable script
-- Document code thoroughly
-- Set up version control
-- Add continuous integration
+Report the trade dates, fee convention and output units alongside the checks. Once both checks pass, use a configuration file to change the fee and a command someone else can run to reproduce the report.
 
 ### Exercise 2: Implement Research Pipeline
 
-Build complete pipeline from data to results:
+Use the quick-start prices in a small dated file. Give your reader one command that loads the prices, rebalances at the first close and reports £105.00. Ask another student to run it from the file and the command alone. Then extend the same structure to an analysis with a fitted model.
 
 ```
 data loading → preprocessing → feature engineering → 

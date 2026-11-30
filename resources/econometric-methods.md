@@ -10,173 +10,39 @@ You should be able to interpret a regression, a confidence interval and the assu
 
 ### Analysis of Financial Time Series (Ruey S. Tsay)
 
-Use Tsay to distinguish return forecasts from volatility forecasts. Start with Chapters 1–3 in the third edition. For cointegration, see Section 8.5. For state-space methods and the Kalman filter, see Chapter 11. [Publisher's contents](https://www.wiley.com/en-us/analysis-of-financial-time-series-3rd-edition-p-9780470414354)
+Use the third edition. Start with Chapters 1–2 to measure returns and fit a benchmark forecast. For the volatility tasks, use Section 3.5 on GARCH and Sections 3.8–3.9 on asymmetric specifications. In Task 5, read Section 8.5 on unit roots and cointegration and Section 8.8 on pairs trading. Return to Chapter 5 when you work with trades and quotes, Chapter 10 for multivariate volatility and Chapter 11 for state-space models. [Publisher’s contents](https://www.wiley.com/en-us/analysis-of-financial-time-series-3rd-edition-p-9781118017098)
 
-**Chapter 1: Financial Time Series and Their Characteristics**
-- Distributional properties of returns
-- Stylised facts (fat tails, volatility clustering, leverage effects)
-- Tests for serial correlation and ARCH effects
-
-**Chapter 2: Linear Time Series Analysis and Its Applications**
-- AR, MA, ARMA models
-- Model specification, estimation, and diagnostics
-- Forecasting with confidence intervals
-
-**Chapter 3: Conditional Heteroscedastic Models**
-- ARCH and GARCH specifications
-- Asymmetric models (EGARCH, GJR-GARCH)
-- See Chapter 10 for multivariate volatility models
-
-**Chapter 4: Nonlinear Models and Their Applications**
-- Threshold models and regime switching
-- Smooth transition models
-- Markov-switching models
-
-**Chapter 5: High-Frequency Data Analysis and Market Microstructure**
-- Realised volatility and microstructure noise
-- Duration models
-- Price discovery in high-frequency data
-
-**Chapter 6: Continuous-Time Models and Their Applications**
-- Estimating diffusion processes
-- Jump detection
-- Term structure models
-
-Reproduce one example using Tsay's data or a comparable series. Match the specification and frequency before comparing results. Repeat the exercise in another period and explain which changes could arise from the sample or the implementation.
-
-**Common difficulties**: Chapter 3 (GARCH models) requires numerical optimisation of non-linear likelihood functions. Likelihood functions can be poorly behaved, leading to convergence failures. Students often struggle with diagnosing why estimation fails—is it model misspecification, starting values, or numerical issues?
-
-**Why this matters**: Nearly all quantitative finance involves modelling time series. Ignoring serial correlation and heteroskedasticity leads to invalid inference and poor forecasts. GARCH-class models remain workhorses for volatility modelling despite being "old" methods.
-
-**Complementary resource**: Tsay's companion book *An Introduction to Analysis of Financial Data with R* provides code implementations. Even if you work in Python, examining R implementations helps understand method details.
+Reproduce one example on the same specification and data frequency. If your volatility fit differs from the book's, compare the return units and the model’s initial variance before investigating the optimiser. [GARCH exercise](#exercise-1-garch-model-estimation-and-diagnostics)
 
 ### Mostly Harmless Econometrics (Joshua Angrist & Jörn-Steffen Pischke)
 
-**What it provides**: Practical guide to causal inference using observational data, focusing on identification strategies and research design. Whilst examples come from labour economics, methods apply directly to finance research questions.
+Which comparison would tell you what a change in trading rules did to spreads? Start with Section 5.2 on differences-in-differences and write down the untreated outcome your comparison is meant to represent. For regression and instrumental variables, use Chapters 3–4. Explain why a proposed instrument would change treatment and what would justify the exclusion restriction. Chapter 6 develops sharp and fuzzy regression discontinuity. Use Section 8.2 when thinking about clustering and serial correlation in a panel. [Publisher’s contents](https://press.princeton.edu/books/ebook/9781400829828/mostly-harmless-econometrics-1) · [Differences-in-differences exercise](#exercise-4-differences-in-differences-analysis)
 
-**How to use it**: Focus on identification strategies:
-
-**Chapter 3: Making Regression Make Sense**
-- Regression as conditional expectation
-- Omitted variable bias
-- What regression coefficients actually estimate
-
-**Chapter 4: Instrumental Variables in Action**
-- Two-stage least squares
-- Testing instrument validity
-- Weak instruments problem
-
-**Chapter 5: Parallel Worlds: Fixed Effects, Differences-in-Differences, and Panel Data**
-- Controlling for unobserved heterogeneity
-- Parallel trends assumption and testing
-- Difference-in-differences extensions
-
-**Chapter 6: Getting a Little Jumpy: Regression Discontinuity Designs**
-- Sharp and fuzzy discontinuities
-- Bandwidth selection
-- Validity tests
-
-**Why finance students should study this**: Finance researchers increasingly need causal inference methods for policy evaluation. Do circuit breakers reduce volatility? How do regulatory changes affect market quality? What are effects of corporate governance on firm value? Answering these questions requires moving beyond correlation to causation.
-
-**Implementation connections**: After studying differences-in-differences, analyse effects of regulatory changes on market quality using TAQ data. After learning instrumental variables, investigate endogeneity in corporate finance questions. The methods appear abstract until applied to specific problems.
-
-**Common difficulties**: Students often struggle with identifying appropriate instruments or convincing exclusion restrictions. The key is careful institutional reasoning about what affects treatment but not outcomes directly. Economics discipline around identification proves valuable beyond specific methods.
-
-**Complementary resource**: *Causal Inference: The Mixtape* (Cunningham) provides extensive Python code examples for causal inference methods. Available free online: https://mixtape.scunning.com/
+Scott Cunningham’s open *Causal Inference: The Mixtape* offers a second route through research designs with worked applications. [Author’s online text](https://mixtape.scunning.com/)
 
 ### The Elements of Statistical Learning (Hastie, Tibshirani & Friedman)
 
-**What it provides**: Comprehensive treatment of modern statistical learning methods—regularisation, tree-based methods, ensemble approaches, neural networks—with strong theoretical foundations and practical guidance.
+For Task 6, use Sections 3.4.1–3.4.2 of the second edition to see how ridge and lasso change a least-squares fit. Chapter 7 separates fitting, choosing a model and assessing its performance. Draw those three steps as a timeline before applying them to return prediction. For an extension, Chapters 9, 10 and 15 cover trees, boosting and random forests. Section 18.7 examines feature assessment when you test many predictors. [Authors’ contents](https://hastie.su.domains/ElemStatLearn/contents.pdf) · [Regularised regression exercise](#exercise-3-regularised-regression-for-return-prediction)
 
-**How to use it**: Don't attempt comprehensive coverage. Focus on chapters most relevant to finance:
-
-**Chapter 3: Linear Methods for Regression**
-- Ridge regression and shrinkage
-- Lasso and variable selection
-- Methods for prediction versus inference
-
-**Chapter 7: Model Assessment and Selection**
-- Bias-variance tradeoff
-- Cross-validation approaches
-- Bootstrap methods
-
-**Chapter 9: Additive Models, Trees, and Related Methods**
-- Regression trees and interpretation
-- Gradient boosting
-- When linear models fail
-
-**Chapter 10: Boosting and Additive Trees**
-- AdaBoost and its connections to loss functions
-- Gradient boosting machines
-- Tuning and regularisation
-
-**Chapter 15: Random Forests**
-- Bagging and random forests
-- Variable importance
-- Out-of-bag estimation
-
-**Chapter 18: High-Dimensional Problems**
-- p > n settings common in finance
-- Regularisation strategies
-- Multiple testing considerations
-
-**Why this matters**: Finance increasingly involves high-dimensional prediction problems—predicting returns from large sets of characteristics, nowcasting economic conditions from alternative data, credit scoring from diverse features. These problems require methods beyond ordinary least squares.
-
-**Implementation strategy**: Implement simple versions from scratch before using sklearn. For example, implement ridge regression by adding penalty to normal equations, verify it matches sklearn, then move to more complex methods. This builds intuition for what methods actually do.
-
-**Common pitfalls**: Students often jump directly to complex ensemble methods without understanding simpler approaches. Start with regularised regression (Ridge, Lasso), ensuring you understand what these methods accomplish and when they help. Only then move to tree-based methods and neural networks.
-
-**Complementary resource**: *An Introduction to Statistical Learning* by the same authors provides gentler treatment with R code examples. Start here if ESL proves too dense initially.
+If you want to work through a smaller example first, use *An Introduction to Statistical Learning* by James and colleagues. The authors provide separate Python and R editions with labs. [Authors’ open books and labs](https://www.statlearning.com/home)
 
 ## Supplementary Resources
 
 ### Time Series Analysis (James Hamilton)
 
-**Purpose**: Comprehensive theoretical treatment of time series econometrics. More advanced and theoretical than Tsay, with rigorous asymptotic theory and detailed proofs.
-
-**Key chapters for finance**:
-- Chapters 4-5: Linear projection and stationary ARMA processes
-- Chapters 8-9: Generalized method of moments and modelling volatility
-- Chapters 13-14: Kalman filter and state-space models
-- Chapters 22-23: Cointegration and unit root processes
-
-**When to use**: Reference for theoretical foundations when encountering asymptotic results in Tsay or when implementing complex estimators requiring understanding of underlying theory. Not appropriate for first exposure—too theoretical without sufficient financial examples.
+Use Chapters 3–4 for stationary ARMA processes and forecasting. Chapter 13 covers the Kalman filter and Chapter 14 covers the generalised method of moments. Use Chapters 17–18 for unit roots and Chapters 19–20 for cointegration. In Task 5, start with Chapter 19 if you need to see why a regression in price levels calls for different diagnostics from a regression in stationary returns. Chapter 21 covers time-series heteroskedasticity and Chapter 22 covers regime changes. [Publisher’s chapter list](https://www.jstor.org/stable/j.ctv14jx6sm)
 
 ### Econometric Analysis (William Greene)
 
-**Purpose**: Comprehensive econometrics reference covering cross-sectional, panel, and time series methods. Standard graduate econometrics text.
+Use the eighth edition to look up an estimator or check how its assumptions affect inference. Start with Chapter 9 for generalised least squares and heteroskedasticity, Chapter 11 for panel data, Chapter 13 for GMM and Chapter 14 for likelihood. Chapter 19 covers limited outcomes and sample selection. Chapters 20–21 cover serial correlation and nonstationarity. [Publisher’s contents](https://www.pearson.com/en-us/subject-catalog/p/econometric-analysis/P200000005909/9780134461366)
 
-**Key sections for finance**:
-- Chapters 8-9: Generalised least squares and GMM
-- Chapters 11-12: Panel data methods
-- Chapters 14-16: Maximum likelihood estimation and time series
-- Chapters 18-19: Limited dependent variables and sample selection
+### Panel Data Econometrics (Manuel Arellano)
 
-**When to use**: Reference for technical details of estimation methods. Not necessary to work through comprehensively, but valuable when implementing specific estimators or understanding variance estimation under various assumptions.
+Use Chapters 2–3 to examine unobserved differences between firms and the assumptions behind an error-components model. When lagged outcomes or predetermined variables enter the model, turn to Chapters 7–8 and Appendix A on GMM. State which observations you can use as instruments and why the moment conditions might hold. [Oxford Academic contents](https://academic.oup.com/book/34755)
 
-### Panel Data Econometrics (Arellano)
+### Bayesian Econometric Methods (Chan, Koop, Poirier & Tobias)
 
-**Purpose**: Rigorous treatment of panel data methods increasingly important in corporate finance and asset pricing research.
-
-**Key topics**:
-- Fixed effects and random effects models
-- Dynamic panel data models
-- GMM estimation with panel data
-- Non-linear panel data models
-
-**When to use**: When working with panel datasets combining cross-sectional and time series variation (firm-level data, international returns, etc.). More specialised than core texts but essential for certain research questions.
-
-### Bayesian Econometric Methods (Chan & Koop)
-
-**Purpose**: Modern Bayesian approach to econometric problems, particularly valuable for complex hierarchical models and incorporating prior information.
-
-**Key applications in finance**:
-- Bayesian VAR models for forecasting
-- Stochastic volatility models
-- Bayesian portfolio allocation
-- Model averaging and uncertainty
-
-**When to use**: After establishing frequentist foundations. Bayesian methods prove particularly valuable for incorporating parameter uncertainty in portfolio allocation and combining information from multiple models.
+In the second edition, Chapters 7–8 cover prediction and prior choice. Use Chapter 18 for state-space models and Chapter 19 for volatility. Compare forecasts under two defensible priors and report what changes in the predictive distribution. [Publisher’s contents](https://assets.cambridge.org/97811084/23380/frontmatter/9781108423380_frontmatter.pdf) · [Authors’ data and code](https://web.ics.purdue.edu/~jltobias/bayesmethods.html)
 
 ## What your comparison can establish
 
@@ -194,7 +60,18 @@ When you search many specifications, record the tests and identify the family th
 
 ### Exercise 1: GARCH Model Estimation and Diagnostics
 
-Implement GARCH(1,1) estimation for equity index returns:
+How much should yesterday's surprise change today's forecast of variance? Check one update before fitting any parameters. Use a zero-mean GARCH(1,1) model with Gaussian innovations for this exercise.
+
+**First check.** In a synthetic daily example, yesterday's return residual was 0.02 in decimal units and yesterday's conditional variance was 0.0001 in squared decimal-return units. Set `omega = 0.00001`, `alpha = 0.1` and `beta = 0.8`. Predict today's variance. Then double yesterday's residual and explain how the forecast changes.
+
+<details>
+<summary>Worked check</summary>
+
+The update is `0.00001 + 0.1 × 0.02² + 0.8 × 0.0001 = 0.00013`, giving daily volatility of about 1.14%. Doubling the residual quadruples its contribution to variance. The other terms stay fixed and the forecast rises to 0.00025, giving daily volatility of about 1.58%.
+
+</details>
+
+Use the same recursion to estimate the model on equity-index log returns.
 
 ```python
 def garch11_estimation(returns):
@@ -202,7 +79,7 @@ def garch11_estimation(returns):
     Estimate GARCH(1,1) model using maximum likelihood.
     
     Parameters:
-    returns: Array of log returns
+    returns: Array of daily log returns in an explicitly declared scale
     
     Returns:
     parameters: Estimated omega, alpha, beta
@@ -214,17 +91,13 @@ def garch11_estimation(returns):
     pass
 ```
 
-Tasks:
-- Estimate parameters using numerical optimisation
-- Verify parameter constraints (non-negativity, stationarity)
-- Compute standard errors using inverse Hessian
-- Test standardised residuals for remaining ARCH effects
-- Compare to arch library implementation
-- Investigate impact of starting values on convergence
+1. Verify your variance path and Gaussian log-likelihood at a fixed parameter vector before optimising. To compare with `arch`, use the same observations, units, zero mean, Gaussian innovations and initial variance (backcast). Use the package's GARCH(1,1) settings with `p=1`, `o=0`, `q=1`, and disable automatic return rescaling if you set the units yourself. If you work in percentage points, the first hand check gives variance 1.3 in squared percentage points.
+2. Fit the model with `omega > 0`, `alpha ≥ 0` and `beta ≥ 0`. For this exercise, seek a fit with `alpha + beta < 1` so the model has finite unconditional variance. Record the starting values, convergence status and any active bounds, then compare the variance path and maximised log-likelihood with the package fit. Compare standard errors only after matching their covariance estimator. A calculation from likelihood curvature corresponds to the package's classic covariance option, with the usual regularity conditions for that approximation.
+3. Plot the standardised residuals and check their squared values for remaining serial dependence. Change the starting parameter guess and find out whether the optimiser returns to the same solution. [Volatility homework lab](https://financialdatascience.co.uk/labs/lab04_volatility_homework.html) · [arch model specification](https://arch.readthedocs.io/en/latest/univariate/introduction.html) · [arch fitting options](https://arch.readthedocs.io/en/latest/univariate/generated/generated/arch.univariate.base.ARCHModel.fit.html)
 
 ### Exercise 2: Cross-Validation for Time Series
 
-Implement proper cross-validation respecting temporal ordering:
+Which outcomes had arrived when you fitted the forecast? Draw one fold before writing the splitter. Suppose you issue a forecast after the April close and each target runs for two months after its feature date. The February feature row has a target ending at the April close, so you can use it if the April close is already available. The March row's target ends in May. Mark where the March row belongs if you want to assess the April forecast as it could have been made at the time.
 
 ```python
 def time_series_cv(X, y, model, window_type='rolling', train_size=252, test_size=20):
@@ -236,8 +109,8 @@ def time_series_cv(X, y, model, window_type='rolling', train_size=252, test_size
     y: Target variable
     model: Model class with fit and predict methods
     window_type: 'rolling' (fixed window) or 'expanding' (growing window)
-    train_size: Size of training window
-    test_size: Size of test window
+    train_size: Number of dates in the initial training window
+    test_size: Number of dates in the evaluation window
     
     Returns:
     predictions: Out-of-sample predictions
@@ -247,12 +120,9 @@ def time_series_cv(X, y, model, window_type='rolling', train_size=252, test_size
     pass
 ```
 
-Tasks:
-- Implement both rolling and expanding window schemes
-- Apply to predicting equity returns from characteristics
-- Compare to naïve k-fold cross-validation (which violates temporal ordering)
-- Demonstrate information leakage from improper cross-validation
-- Compare forecast errors using MSE and directional accuracy on the same dates. For a Sharpe ratio, first define the trading rule that converts forecasts into positions, its costs and the excess-return convention.
+1. Implement rolling and expanding folds for forecasting equity returns. Split a panel by whole decision dates so that every asset observed on a date stays in the same fold. Before fitting, check that every training label was observable at that origin. In the example above, the March row can enter training only once its label is known.
+2. Fit scaling, imputation and feature selection using the training rows within each fold. Compare the resulting dates and labels with a random row split. For a concrete contrast, show one record a random split could use despite its information arriving after the forecast origin.
+3. Compare mean squared errors and directional accuracy on the same decision dates and securities. For a Sharpe ratio, first specify the trading rule that converts forecasts into positions, its costs and the excess-return convention. [Worked time series lab](https://financialdatascience.co.uk/labs/lab03_time_series.html)
 
 ### Exercise 3: Regularised Regression for Return Prediction
 
@@ -279,17 +149,18 @@ def regularised_prediction(X_train, y_train, X_test, method='ridge', alpha=1.0):
     pass
 ```
 
-Tasks:
-- Collect characteristics for cross-section of stocks (size, value, momentum, etc.)
-- Predict one-month-ahead returns using regularised regression
-- Select regularisation parameter using cross-validation
-- Compare Ridge, Lasso, and Elastic Net
-- Investigate which characteristics receive non-zero Lasso weights
-- Assess economic significance of predictive R-squared
+Use stock characteristics observable at each decision date to predict one-month-ahead returns. Tune ridge, lasso and elastic net with the date-based folds from [Exercise 2](#exercise-2-cross-validation-for-time-series), then compare them with ordinary least squares on the same later dates and securities. Report the out-of-sample errors and examine how lasso's selected features change across folds. If you want to judge whether a forecast is worth trading on, define the portfolio rule first and assess turnover, risk and returns after costs.
 
 ### Exercise 4: Differences-in-Differences Analysis
 
-Apply DiD to evaluate regulatory change impact:
+By how much did a regulatory change affect quoted spreads? Start with a common adoption date and one untreated comparison group. In a synthetic example, mean spreads in the last pre-policy period are 12 basis points for the treated group and 10 basis points for the comparison group. After the policy they are 9 and 11 basis points. What spread would parallel trends imply for the treated group in the absence of the policy? Calculate the difference-in-differences estimate, then say which part of your answer depends on that assumption.
+
+<details>
+<summary>Worked check</summary>
+
+The comparison group's spread rose by 1 basis point, implying a counterfactual spread of 13 basis points for the treated group under parallel trends. The estimate is `9 − 13 = −4` basis points. If the two groups had spreads of 11 and 9 basis points in one earlier period, their observed pre-policy spread differences would both be 2 basis points. That observation can inform your design, but parallel trends concerns the unobserved change the treated group would have experienced after the policy. These group averages also provide no unit-level information for uncertainty estimation.
+
+</details>
 
 ```python
 def difference_in_differences(data, treatment_indicator, post_period, outcome_var, controls=None):
@@ -304,27 +175,23 @@ def difference_in_differences(data, treatment_indicator, post_period, outcome_va
     controls: Additional control variables
     
     Returns:
-    did_estimate: Estimated treatment effect
+    did_estimate: Estimated change for the treated group relative to its comparison
     standard_error: Standard error clustered at appropriate level
-    parallel_trends_test: Test of pre-treatment parallel trends
+    pretrend_diagnostics: Pre-treatment differences and their uncertainty
     """
     # Your implementation here
     pass
 ```
 
-Tasks:
-- Identify regulatory change affecting some markets/firms but not others
-- Collect outcome data (volatility, liquidity, trading volume) for treatment and control groups
-- Estimate DiD specification with appropriate controls
-- Test parallel trends assumption using pre-treatment data
-- Conduct placebo tests using pre-treatment periods
-- Assess robustness to alternative control groups and specifications
+1. Choose a policy, outcome and comparison group. Give the units, the treatment and outcome dates, and the institutional reasons you expect the comparison group's change to represent the treated group's untreated change. Consider anticipation, spillovers, changes in sample composition and other events around adoption.
+2. Plot pre-treatment differences with uncertainty where your design supports it. Use a placebo date to examine earlier movements. Assess what the data could detect and how differences of that size would affect your result. Failure to detect a pretrend can reflect low precision. [Roth on pretrend checks](https://www.jonathandroth.com/assets/files/roth_pretrends_testing.pdf)
+3. Report the estimated change with uncertainty at the level supported by the assignment and dependence structure. Explain how it changes with a defensible alternative comparison group. Keep the estimand and identifying assumptions alongside the estimate.
 
 ## Assessment Criteria
 
 You have adequate econometric preparation when you can:
 
-1. **Identify appropriate methods**: Given research question, select suitable econometric approach and justify choice. Explain what assumptions are required and how to test them.
+1. **Identify appropriate methods.** Choose an approach for the research question and justify it. Explain what assumptions it requires and which implications the data can help you assess.
 
 2. **Implement estimators correctly**: Write code implementing major estimators (GARCH, Ridge/Lasso, GMM). Verify implementations against established libraries.
 
