@@ -10,96 +10,35 @@ Review derivatives and integrals, matrix operations and basic probability as the
 
 ### Stochastic Calculus for Finance II (Steven Shreve)
 
-**What it provides**: Rigorous but accessible treatment of continuous-time stochastic processes, Brownian motion, stochastic calculus, and applications to derivatives pricing. This is the standard text for mathematical finance preparation.
+What must your price simulation reproduce before you use it to value an option? Chapters 1–2 develop the probability and conditioning you need. Chapter 3 introduces Brownian motion and Chapter 4 develops stochastic calculus. Simulate a geometric Brownian motion after Chapter 4. When pricing a European option in the Black–Scholes–Merton model, use the risk-neutral drift from Chapter 5 and discount the simulated payoffs. Compare their mean discounted value with the analytic price at the same inputs. For a discrete tree, use Volume I and check convergence as you refine the tree. [Volume II contents](https://link.springer.com/book/9780387401010) · [Volume I, The Binomial Asset Pricing Model](https://link.springer.com/book/10.1007/978-0-387-22527-2) · [Simulation exercise](#exercise-1-simulating-stochastic-processes)
 
-**How to use it**: Work through Chapters 1-4 carefully:
-- Chapter 1: General Probability Theory (measure-theoretic foundations)
-- Chapter 2: Information and Conditioning (filtrations, conditional expectation)
-- Chapter 3: Brownian Motion (construction, properties, martingale property)
-- Chapter 4: Stochastic Calculus (Itô's lemma, stochastic differential equations)
+### Introduction to Linear Algebra (Gilbert Strang)
 
-Don't expect immediate mastery of all measure-theoretic details. Focus on developing intuition for concepts whilst accepting some formalism remains abstract initially. The measure theory becomes clearer with repeated exposure and implementation.
-
-**Implementation connections**: After Chapter 4, implement geometric Brownian motion simulation and pricing of European options. After Chapter 5, implement binomial tree methods and verify convergence to Black-Scholes. These implementations crystallise abstract concepts.
-
-**Common difficulties**: Students often struggle with measure-theoretic probability (Chapter 1) and conditional expectation (Chapter 2). Don't get stuck here—proceed to Brownian motion (Chapter 3) where concepts become more concrete, then return to earlier chapters as needed.
-
-**Complementary resource**: *Stochastic Calculus for Finance I* (Shreve) covers discrete-time models and provides gentler introduction if continuous-time material proves initially overwhelming.
-
-### Linear Algebra and Its Applications (Gilbert Strang)
-
-**What it provides**: Intuitive yet rigorous treatment of linear algebra emphasising geometric understanding and applications. Strang focuses on concepts that actually matter for applications rather than comprehensive theoretical coverage.
-
-**How to use it**: Prioritise chapters directly relevant to quantitative finance:
-- Chapter 1: Introduction to Vectors (inner products, projections)
-- Chapter 2: Solving Linear Equations (elimination, matrix factorisation)
-- Chapter 3: Vector Spaces and Subspaces (fundamental subspaces, rank)
-- Chapter 6: Eigenvalues and Eigenvectors (diagonalisation, applications)
-- Chapter 7: The Singular Value Decomposition (SVD and applications)
-
-The eigenvalue and SVD chapters prove particularly important for portfolio optimisation, principal component analysis, and covariance matrix estimation.
-
-**Implementation connections**: Implement PCA from scratch using eigenvalue decomposition. Compare your implementation to sklearn. Implement portfolio optimisation using matrix notation. Build covariance matrix from historical returns and investigate numerical stability issues.
-
-**Why this matters**: Nearly all portfolio optimisation, risk modelling, and factor analysis involves matrix operations. Poor understanding of linear algebra leads to implementations that fail mysteriously when covariance matrices become ill-conditioned or data is nearly collinear.
-
-**Complementary resource**: Strang's *Introduction to Linear Algebra* provides gentler treatment if applications version proves too dense. His MIT OpenCourseWare lectures (available free) offer excellent video supplement.
+Use the fifth edition. Start with dot products in Chapter 1 and matrix equations and subspaces in Chapters 2–3. For regression, read Sections 4.2–4.3 on projection and least squares. For portfolio risk, use Sections 6.4–6.5 to study symmetric and positive definite matrices. In Section 7.3, Strang uses the singular value decomposition for principal component analysis (PCA). Compare that decomposition with the eigenvectors of the covariance matrix you construct in the exercise. [Author’s contents and study materials](https://math.mit.edu/~gs/linearalgebra/ila5/indexila5.html) · [PCA exercise](#exercise-2-principal-component-analysis-from-scratch)
 
 ### A Probability Path (Sidney Resnick)
 
-**What it provides**: Rigorous probability theory without excessive measure-theoretic formalism. Resnick develops intuition alongside formal definitions, making abstract concepts accessible whilst maintaining mathematical precision.
-
-**How to use it**: Focus on Chapters 1-5:
-- Chapter 1: Sets and Events (basic probability spaces)
-- Chapter 2: Random Variables and Distributions (rigorous treatment)
-- Chapter 3: Transforms and Convergence (characteristic functions, generating functions)
-- Chapter 4: Sums and Symmetry (laws of large numbers, central limit theorem)
-- Chapter 5: Conditioning and Martingales (conditional expectation, martingale concepts)
-
-The convergence concepts (Chapter 4) and conditioning (Chapter 5) prove essential for understanding asymptotic theory in econometrics and properties of trading strategies.
-
-**Implementation connections**: Implement Monte Carlo simulation illustrating different convergence concepts. Verify law of large numbers and central limit theorem empirically. Implement martingale betting strategies and verify why they fail (martingale property doesn't guarantee profit).
-
-**Common difficulties**: Conditional expectation (Chapter 5) confuses many students initially. The key insight: conditional expectation is itself a random variable (a function of conditioning information), not a number. Work through examples systematically before attempting abstract theory.
-
-**Why this matters**: Much of quantitative finance involves reasoning under uncertainty and conditioning on information. Rigorous probability theory prevents common errors like confusing conditional and unconditional expectations or misapplying limit theorems.
+What happens to the average return in a simulation when you increase the number of observations? Chapter 5 develops expectation, Chapter 6 distinguishes modes of convergence, and Chapters 7 and 9 cover laws of large numbers and the central limit theorem. Use those chapters to state which assumptions each result needs before you run the [convergence exercise](#exercise-4-monte-carlo-convergence). For forecasting, read Chapter 10 on conditional expectation and martingales. Write down what information the forecast may use and explain why its value can depend on the realised information. [Publisher’s contents](https://link.springer.com/book/10.1007/978-0-8176-8409-9)
 
 ## Supplementary Resources
 
 ### Numerical Methods in Finance and Economics (Paolo Brandimarte)
 
-**Purpose**: Bridges mathematical concepts and computational implementation, showing how continuous-time models and abstract optimisation problems translate into algorithms.
-
-**Key chapters**:
-- Chapter 3: Numerical Linear Algebra (solving systems, eigenvalue problems)
-- Chapter 6: Numerical Methods for ODEs and SDEs (simulating stochastic processes)
-- Chapter 8: Optimization Models (numerical methods for portfolio optimisation)
-- Chapter 11: An Introduction to Simulation (Monte Carlo methods)
-
-**When to use**: After developing mathematical foundations, work through this text whilst implementing econometric and portfolio methods. It addresses practical questions glossed over in theoretical treatments: How to actually solve these equations? What causes numerical instability? How to verify implementations are correct?
+In the second edition, Chapter 3 covers solving linear systems. Use Chapter 4 when choosing how many Monte Carlo replications to run and Chapter 6 when working with a convex portfolio problem. Chapter 8 applies Monte Carlo to option pricing. The examples use MATLAB. If you implement one in Python, identify the inputs and a small case where you already know the result. [Publisher’s contents](https://onlinelibrary.wiley.com/resolve/openurl?genre=book&isbn=9780470080498)
 
 ### Probability and Statistics for Finance (Svetlozar Rachev et al.)
 
-**Purpose**: Comprehensive treatment of probability and statistics specifically for finance applications, with extensive examples from derivatives pricing, risk management, and portfolio theory.
-
-**Distinctive features**: Covers distributions common in finance (stable distributions, generalised hyperbolic distributions) and statistical methods for heavy-tailed data. More applied than Resnick, less theoretical.
-
-**When to use**: As reference when encountering specific probability distributions or statistical methods in finance contexts. Not necessary to work through comprehensively, but useful for looking up properties of specific distributions and estimation methods.
+Use Chapter 12 to compare distributions used for financial data, including the normal inverse Gaussian and alpha-stable distributions. Before using a fitted distribution for a risk calculation, check whether the moment you need exists under that specification. [Publisher’s chapter guide](https://catalogimages.wiley.com/images/db/pdf/9780470400937.excerpt.pdf)
 
 ### Mathematical Statistics (Jun Shao)
 
-**Purpose**: Rigorous treatment of statistical theory including decision theory, hypothesis testing, and asymptotic theory. More comprehensive than typically needed for quantitative finance, but invaluable for understanding econometric theory.
-
-**Key sections**:
-- Chapters 2-3: Sufficient statistics and point estimation (foundations for maximum likelihood)
-- Chapter 5: Hypothesis testing (understanding power, size, p-values rigorously)
-- Chapter 7: Asymptotic theory (understanding consistency, asymptotic normality)
-
-**When to use**: Reference when encountering statistical concepts in econometrics texts and wanting rigorous foundations. Not appropriate for initial learning—too abstract without applications.
+Use the second edition for the theory behind a calculation you have already tried. Chapter 2 introduces the fundamentals of inference, Chapter 4 covers estimation in parametric models, and Chapters 6–7 cover hypothesis tests and confidence sets. When you look up an asymptotic result, write down the conditions for the particular estimator or procedure. [Publisher’s contents](https://link.springer.com/book/10.1007/b97553)
 
 ## Check the mathematics in a small case
 
-Work a two-variable example by hand before you call a library. Compare the answers and make sure the inputs express the same problem. In the portfolio exercise, perturb the covariance matrix and record how the weights change. If a small perturbation leads to a large change, inspect the condition of the matrix and the constraints you imposed.
+**Illustration.** Two assets have annual return standard deviations of 10% and 20% and a correlation of 0.25. Allocate half to each. Calculate the covariance, then predict what happens to portfolio volatility if only the correlation falls to zero.
+
+The covariance is 0.25 × 0.10 × 0.20 = 0.005 in squared return units. For equal weights the variance is 0.25 × 0.10² + 0.25 × 0.20² + 2 × 0.25 × 0.005 = 0.015. Its square root gives annual volatility of about 12.25%. At zero correlation the covariance term drops out and volatility falls to about 11.18%. Reproduce both answers with the quadratic form wᵀΣw. Then use the optimisation exercise to see how a change to the covariance matrix affects the chosen weights. [Portfolio optimisation exercise](#exercise-3-portfolio-optimisation-using-matrix-notation)
 
 Use simulation to see what a mathematical result predicts. For a convergence result, write down the conditions first, then simulate one case that meets them and one that breaks a condition. The simulation illustrates the result and helps identify where your calculation or intuition has gone astray.
 
@@ -109,7 +48,7 @@ Return to these tools as you need them. Use projection and matrix algebra for re
 
 ### Exercise 1: Simulating Stochastic Processes
 
-Implement geometric Brownian motion simulation following Shreve Chapter 4:
+Simulate the price of an asset under geometric Brownian motion using Shreve's Chapter 4. State the initial price, horizon in years, annual drift and annual volatility. Set a random seed and record the number of simulated paths separately from the number of steps in each path.
 
 ```python
 def gbm_path(S0, mu, sigma, T, steps):
@@ -130,16 +69,11 @@ def gbm_path(S0, mu, sigma, T, steps):
     pass
 ```
 
-Verify that:
-- Simulated paths have correct expected terminal value: E[S_T] = S0 * exp(mu * T)
-- Simulated paths have correct variance: Var[log(S_T)] = sigma^2 * T
-- Distribution of log returns is approximately normal
-
-Investigate how results depend on number of steps. Plot sample paths and terminal distribution.
+Compare the simulated mean terminal price with `S0 * exp(mu * T)`, and the variance of terminal log prices with `sigma**2 * T`. For the mean, report the Monte Carlo standard error across independent paths alongside the discrepancy. Plot sample paths and compare the sampled terminal log returns with their normal distribution. Then vary the number of steps at a fixed horizon. With exact log-price increments, the terminal distribution is the same for every step count. If you use an Euler approximation in price levels, investigate how its error changes as you shorten the step.
 
 ### Exercise 2: Principal Component Analysis from Scratch
 
-Implement PCA using eigenvalue decomposition:
+Which portfolio exposures move together once you put each asset's returns on a comparable scale? Implement correlation PCA by centring and scaling each return series, then decomposing its covariance matrix.
 
 ```python
 def pca_eigenvalue(X, n_components):
@@ -147,7 +81,7 @@ def pca_eigenvalue(X, n_components):
     Principal component analysis using eigenvalue decomposition.
     
     Parameters:
-    X: Data matrix (n_samples, n_features)
+    X: Standardised data matrix from the fitting sample (n_samples, n_features)
     n_components: Number of components to return
     
     Returns:
@@ -159,27 +93,39 @@ def pca_eigenvalue(X, n_components):
     pass
 ```
 
-Apply to equity returns data:
-- Compute correlation matrix of returns
-- Find eigenvalues and eigenvectors
-- Determine how many components explain 90% of variance
-- Compare your implementation to sklearn.decomposition.PCA
-- Investigate what happens when covariance matrix is nearly singular
+**First check.** In four synthetic periods, asset A earns −2%, −1%, 1% and 2%, while asset B earns −3%, −6%, 6% and 3%. Use the same observations for both assets. Compute the correlation by hand and predict how much of the standardised variance the first component explains.
+
+<details>
+<summary>Worked check</summary>
+
+The correlation is 0.8. The correlation matrix has ones on the diagonal and 0.8 off it. The equal-loading direction has eigenvalue 1.8 and the opposite-loading direction has eigenvalue 0.2. The first component therefore explains 90% of their standardised variance. Multiply B's returns by two and check whether the share changes after standardisation.
+
+</details>
+
+Divide each centred column by its sample standard deviation (`ddof=1`). Set aside constant columns, which have no defined correlation. Use this same standardised matrix for your decomposition and `sklearn.decomposition.PCA`, with whitening disabled. Compare the explained variances in descending order and compare component directions up to a sign change. If eigenvalues are tied, compare the subspace spanned by the tied components. Then use aligned equity returns to find how many components account for 90% of variance and examine what happens when two series are almost collinear. [scikit-learn PCA documentation](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html)
 
 ### Exercise 3: Portfolio Optimisation Using Matrix Notation
 
-Implement mean-variance portfolio optimisation:
+How much of each asset would you hold to minimise portfolio risk? Before estimating inputs from market data, reuse the synthetic two-asset example above. Keep the portfolio fully invested, require non-negative weights and omit a return target for this check.
+
+<details>
+<summary>Worked check</summary>
+
+Let `w` be the weight in the first asset and `1 − w` the weight in the second. The annual variance in squared decimal-return units is `0.01w² + 0.04(1 − w)² + 2(0.005)w(1 − w)`. Differentiating gives a minimum at `w = (0.04 − 0.005) / (0.01 + 0.04 − 2 × 0.005) = 0.875`. The weights are 87.5% and 12.5%, and annual volatility is about 9.68%. Now set only the correlation to zero. Predict which weight rises before recalculating.
+
+</details>
+
+Once your solver reproduces the check, implement the return-target version of the problem.
 
 ```python
-def markowitz_portfolio(mu, Sigma, target_return=None, risk_free_rate=0):
+def markowitz_portfolio(mu, Sigma, target_return=None):
     """
-    Mean-variance portfolio optimisation.
+    Minimise variance for a fully invested, long-only portfolio.
     
     Parameters:
     mu: Expected returns (n_assets,)
     Sigma: Covariance matrix (n_assets, n_assets)
-    target_return: Target portfolio return (optional)
-    risk_free_rate: Risk-free rate for Sharpe ratio maximisation
+    target_return: Exact expected return, or None for the minimum-variance portfolio
     
     Returns:
     weights: Optimal portfolio weights
@@ -190,17 +136,11 @@ def markowitz_portfolio(mu, Sigma, target_return=None, risk_free_rate=0):
     pass
 ```
 
-Test on historical equity returns:
-- Compute sample mean and covariance from data
-- Find minimum variance portfolio
-- Compute efficient frontier
-- Compare long-only and long-short solutions
-- Investigate sensitivity to estimation error in mu and Sigma
-- Document when optimisation fails due to numerical issues
+Estimate the mean and covariance of historical returns at a common frequency. Find the minimum-variance portfolio before tracing the upper, efficient branch of the frontier. Compare long-only and long-short solutions, with the same units and return targets and with any leverage limits stated. Change one mean or covariance input and explain why the weights move. If the solver fails, check that the target is feasible and that the covariance matrix is sufficiently well conditioned. [How to test the frontier](programming-practices.md#testing-quantitative-finance-code)
 
 ### Exercise 4: Monte Carlo Convergence
 
-Verify law of large numbers and central limit theorem empirically:
+How does the spread of the sample mean change when you collect four times as many observations? Illustrate the law of large numbers and the central limit theorem using independent simulated samples. Fix a seed and record the sample sizes and the number of replications at each size.
 
 ```python
 def monte_carlo_convergence(distribution, n_samples_range):
@@ -212,30 +152,27 @@ def monte_carlo_convergence(distribution, n_samples_range):
     n_samples_range: List of sample sizes to test
     
     Returns:
-    results: DataFrame showing convergence of sample mean to population mean
+    results: Table of simulated sample means for each sample size
     """
     # Your implementation here
     pass
 ```
 
-Test with different distributions:
-- Normal distribution
-- Student's t with different degrees of freedom (demonstrates slow convergence with heavy tails)
-- Cauchy distribution (no finite mean—sample average doesn't converge)
+Start with independent standard normal draws. The theoretical standard deviation of the sample mean falls from 0.2 at sample size 25 to 0.1 at sample size 100. Both figures use the same units as the original draws. Compare them with the standard deviations of your simulated means, and rerun with more replications if the simulation estimates vary appreciably.
 
-Visualise convergence rates. Verify that for distributions with finite variance, standard error decreases at rate 1/sqrt(n).
+Next use Student's t draws with three degrees of freedom, scaled to variance one. Which feature of the sample means changes even though the theoretical standard deviation at each sample size stays the same? Finally, try standard Cauchy draws. Their population mean is undefined and their sample mean has the same distribution at every sample size. Compare medians and interquartile ranges of the replicate means in this case. Explain which conditions of the finite-variance comparison have changed.
 
 ## Assessment Criteria
 
 You have adequate mathematical preparation when you can:
 
-1. **Simulate and reason about stochastic processes**: Implement Brownian motion, geometric Brownian motion, Ornstein-Uhlenbeck process. Verify properties through simulation. Explain why certain properties hold.
+1. **Simulate and reason about stochastic processes**: Implement Brownian motion, geometric Brownian motion, Ornstein-Uhlenbeck process. Use simulation to check the properties you expect under each model. Explain why they hold.
 
 2. **Manipulate matrices confidently**: Implement operations using matrix notation. Recognise when covariance matrices become ill-conditioned. Apply eigenvalue and SVD methods appropriately.
 
 3. **Apply probability theory to financial problems**: Compute expectations and variances for portfolio returns. Apply conditional expectation correctly. Understand martingale property and implications.
 
-4. **Verify mathematical results numerically**: When encountering theoretical result, construct simulation verifying it holds. When result doesn't hold, identify violated assumptions.
+4. **Compare numerical and theoretical results.** Simulate a case that meets the assumptions and compare its output with the prediction. Change one assumption and explain whether the prediction still applies.
 
 5. **Diagnose implementation problems**: When numerical methods fail, identify whether issue is mathematical (problem is ill-posed), computational (numerical instability), or coding error.
 

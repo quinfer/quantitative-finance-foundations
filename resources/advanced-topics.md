@@ -10,7 +10,7 @@ Begin here once you can build a simple factor or forecasting benchmark, evaluate
 
 ### Advances in Financial Machine Learning (Marcos López de Prado)
 
-Choose the chapters that address your design. Start with sample weights and cross-validation if outcome windows overlap. Use the backtesting chapters to compare ways of evaluating a strategy. [Publisher's contents](https://www.wiley.com/en-au/Advances%2Bin%2BFinancial%2BMachine%2BLearning-p-9781119482086)
+Choose the chapters that address your design. Start with sample weights and cross-validation if outcome windows overlap. Use the backtesting chapters to compare ways of evaluating a strategy. [Publisher's contents](https://catalogimages.wiley.com/images/db/pdf/9781119482086.toc.pdf)
 
 **Chapter 1: Financial Machine Learning as a Distinct Subject**
 - Why finance differs from other ML applications
@@ -38,12 +38,10 @@ Choose the chapters that address your design. Start with sample weights and cros
 **Chapter 10: Bet Sizing**
 - From probability to position sizing
 - Dynamic bet sizing
-- Managing trading frequency
 
 **Chapter 11: The Dangers of Backtesting**
-- Backtest overfitting
-- Probability of backtest overfitting
-- How to backtest properly
+- Why a good-looking backtest can mislead
+- The effect of strategy selection on the reported result
 
 **Chapter 12: Backtesting through Cross-Validation**
 - Walk-forward analysis and cross-validation
@@ -55,107 +53,25 @@ Start with a time-ordered comparison. If return labels overlap the evaluation wi
 
 ### Machine Learning for Asset Managers (Marcos López de Prado)
 
-**What it provides**: Shorter, more accessible treatment focusing on portfolio construction applications of machine learning.
-
-**Key topics**:
-- Feature importance and overfitting
-- Covariance matrix estimation with denoising
-- Distance metrics for portfolio diversification
-- Machine learning-based portfolio construction
-
-**Why this matters**: Bridges machine learning and portfolio theory. Shows how ML techniques improve covariance estimation, identify diversifying assets, and enhance portfolio construction.
-
-**When to use**: After López de Prado's main text or as more accessible introduction to his methods.
+Would a different covariance estimate change your portfolio weights enough to matter? Read Chapters 2 and 7, then apply both estimates to the same returns. Use Chapter 8 when you want to examine what happens if you search for the best rule using the evaluation sample. [Cambridge contents](https://assets.cambridge.org/97811087/92899/toc/9781108792899_toc.pdf)
 
 ### Asset Management: A Systematic Approach to Factor Investing (Andrew Ang)
 
-**What it provides**: Comprehensive treatment of factor investing from practitioner perspective, covering equity factors, fixed income factors, alternative risk premia, and portfolio construction.
-
-**How to use it**: Work through systematically:
-
-**Part I: Factors and Investors**
-- What are factors and why they matter
-- Factor theory: risk versus behavioral explanations
-- Factor performance evaluation
-
-**Part II: Equity Factors**
-- Value, momentum, carry, defensive, and other factors
-- Empirical evidence and theoretical foundations
-- Implementation considerations
-
-**Part III: Macroeconomic Factors**
-- Economic growth, inflation, volatility, and liquidity factors
-- Asset allocation using macro factors
-- Tactical versus strategic exposure
-
-**Part IV: Creating Factor Portfolios**
-- Factor definition and portfolio construction
-- Long-short versus long-only implementation
-- Transaction costs and turnover management
-
-**Part V: Measuring and Managing Factor Portfolios**
-- Performance attribution
-- Risk management
-- Combining factors efficiently
-
-**Why this matters**: Factor investing represents dominant approach in systematic equity management. Understanding what factors exist, why they might persist, and how to implement them proves essential for quantitative portfolio management.
-
-**Implementation connections**: Construct factor portfolios from characteristics. Implement long-short and long-only versions. Analyze factor performance across time periods and geographies. Build multi-factor portfolios with optimal factor allocations.
-
-**Critical perspective**: Not all published factors represent genuine risk premia or behavioral biases. Many reflect data mining. Focus on well-established factors (value, momentum, quality, low volatility) with strong theoretical foundations and robust empirical support.
+Start with Chapters 6 and 7 in Part II for factor theory and the sources of factor risk. Follow an equity example in Chapter 8 into the portfolio choices in Chapter 14. When you build a factor portfolio, write down the exposure you want and the benchmark you will use to measure it. Chapter 3 in Part I helps connect those choices to an investor's objectives. [Oxford contents](https://academic.oup.com/book/3342) · [Factor investing lab](https://financialdatascience.co.uk/labs/lab09_factor_replication.html)
 
 ### Machine Learning in Finance: From Theory to Practice (Dixon, Halperin & Bilokon)
 
-**What it provides**: Rigorous treatment of modern machine learning methods applied to finance, covering supervised learning, reinforcement learning, and natural language processing.
-
-**Key sections**:
-
-**Part I: Supervised Learning**
-- Linear models and regularisation
-- Tree-based methods and ensemble approaches
-- Neural networks and deep learning
-
-**Part II: Sequential Learning and Reinforcement Learning**
-- Markov decision processes
-- Q-learning and policy gradient methods
-- Applications to trading and execution
-
-**Part III: Natural Language Processing**
-- Text preprocessing and representation
-- Sentiment analysis for trading signals
-- Event extraction from news
-
-**Why this matters**: Covers modern ML methods with finance-specific applications and considerations. More technically rigorous than many practitioner-oriented texts.
-
-**When to use**: After establishing foundations in both finance and machine learning. Not appropriate for first exposure to either field—assumes sophistication in both.
+Choose the reading by the decision you need to make. Part I uses cross-sectional data, with chapters on Bayesian regression, neural networks and interpretability. Part II develops methods for sequences. Start there if you are asking what the order and timing of your observations contribute to a forecast. Part III is about sequential decisions, including reinforcement learning. Use it when the action changes inventory, costs or the next decision you face. [Springer contents](https://link.springer.com/book/10.1007/978-3-030-41068-1)
 
 ### Empirical Asset Pricing: The Cross Section of Stock Returns (Bali, Engle & Murray)
 
-**What it provides**: Comprehensive empirical treatment of cross-sectional asset pricing, covering factors, characteristics, anomalies, and testing methodologies.
-
-**Key topics**:
-- CAPM, three-factor, and multi-factor models
-- Momentum, value, and other anomalies
-- Liquidity and other characteristics
-- Testing methodology and multiple testing
-
-**Why this matters**: Understanding asset pricing literature essential for evaluating factor strategies. Distinguishes robust findings from spurious patterns. Addresses multiple testing and data mining issues.
-
-**When to use**: Reference for understanding specific factors or anomalies. Not necessary to work through comprehensively, but valuable for grounding factor strategies in academic literature.
+Use Section 10.7 to set up a three-factor comparison and Sections 11.5–11.6 to ask what changes when you add momentum. Keep the assets and evaluation dates fixed for your first comparison. Use Chapter 13 if your question asks whether liquidity helps explain differences in returns across stocks. [Wiley contents](https://www.wiley-vch.de/en/areas-interest/finance-economics-law/empirical-asset-pricing-978-1-118-09504-1)
 
 ## Supplementary Resources
 
-### Big Data and Machine Learning in Quantitative Investment (Jurczenko, ed.)
+### Machine Learning for Asset Management: New Developments and Financial Applications (Jurczenko, ed.)
 
-**Purpose**: Collection of papers applying modern data science methods to quantitative investment, covering alternative data, dimension reduction, and ensemble methods.
-
-**Key chapters**:
-- Alternative data sources and preprocessing
-- Elastic net and Lasso for return prediction
-- Random forests and gradient boosting
-- Autoencoders for feature extraction
-
-**When to use**: Reference for specific methods or alternative data applications. Variable quality across chapters—some rigorous, some promotional.
+Read Chapter 1 if you need to distinguish forecasting market returns over time from ranking stocks at a date. Chapter 3 compares the statistical and economic performance of sparse predictive regressions. Chapter 11 studies trading costs when orders may be crowded. Pick one comparison and list the data, timing assumptions and benchmark you would need to reproduce it. [Wiley contents](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119751182)
 
 ### Quantitative Momentum (Wesley Gray & Jack Vogel)
 
@@ -227,15 +143,42 @@ Avoid promotional claims from data vendors. Demand empirical evidence with prope
 
 Set the benchmark and time-ordered evaluation before tuning. Record the features, models and parameter combinations you try. If you report the winner of a strategy search, explain the search behind that result and check how often its ranking changes across partitions. Keep that diagnosis distinct from the evaluation of a forward trading rule.
 
-Report both forecast performance and the performance of the portfolio that uses it. An improvement in prediction may have little economic value after turnover and trading costs. Compare a simple rule with the same investable universe and cost assumptions. Show how results vary by period and how they change under a different cost or market-impact estimate.
+Report forecast performance and portfolio performance side by side. Use the same dates and investable universe for the new model and the simple rule. Compare turnover and gross returns first, then apply the same trading-cost assumptions to both portfolios. Which result would reverse if the assumed cost increased? Keep a record of the models tried, so a reader can judge the effect of selecting the winner. [Backtesting lab](https://financialdatascience.co.uk/labs/lab10_backtesting.html) · [Curriculum projects](../CURRICULUM.md#phase-4-advanced-applications-months-1012)
 
 Interpret the result in terms of the financial question. State when each predictor was available and why it could matter. Explain which patterns you can document and which economic mechanisms would need a different research design to test. [Essential readings](../papers/essential-readings.md)
 
 ## Implementation Projects
 
+Choose one project from the curriculum. Bring the first deliverable for that route together with the calculation that checks it before estimating a model on more data. The project variants below give you ways to extend that first study. [Curriculum projects](../CURRICULUM.md#phase-4-advanced-applications-months-1012)
+
+### Systematic equity strategy
+
+Can the signal beat your benchmark after costs? Start with a one-period cost table. In this synthetic example, the signal portfolio and the benchmark earn 25 and 18 basis points gross over the same period. Their traded notionals, counting purchases and sales, are 50% and 10% of opening portfolio value. Charge both portfolios 10 basis points per pound traded. Which finishes ahead? Double only the cost rate and see whether the ranking changes.
+
+<details>
+<summary>Worked check</summary>
+
+At 10 basis points per pound traded, deduct 5 and 1 basis points of opening portfolio value. Net returns are 20 and 17 basis points. At a 20-basis-point cost rate, net returns are 15 and 16 basis points. The ranking changes because the signal portfolio trades more. The gross advantage of 7 basis points is exactly offset at a cost rate of 17.5 basis points.
+
+</details>
+
+For your first deliverable, produce the same table for one rebalancing period using a signal and a benchmark you can construct with the data available at that date. Record the investable universe, weights, gross returns, traded notional and cost assumptions. Use a simple benchmark such as an equal-weighted portfolio of the same stocks on the same dates. Fix the evaluation period before comparing variants. [Factor lab](https://financialdatascience.co.uk/labs/lab09_factor_replication.html) · [Backtesting lab](https://financialdatascience.co.uk/labs/lab10_backtesting.html)
+
+### Microstructure study
+
+What changes when you measure execution cost against a later quote? Reproduce the matched buy and sell in Task 7 first. Keep the original quote and horizon quote timestamps beside each trade. Check that the realised spread plus the signed midpoint movement equals the effective spread. [Spread exercise](market-microstructure.md#exercise-1-measuring-transaction-costs)
+
+For your first deliverable, show one matched trade per side and state the matching rule, window and units. If you have a suitable sample, specify a question such as whether effective spreads differ at two times of day. Check how many trades match in each period and state how you will account for dependence among trades when quantifying uncertainty. If you use synthetic data, describe what the matching and decomposition demonstrate under your assumptions.
+
+### Reproducible research pipeline
+
+Could another student trace the reported return back to the original prices? Start with the three closes from the quick start and run the portfolio return tests. In a small script or notebook, read those closes from a simple input table, call the return functions and write a two-row table of period returns and ending wealth. Check that the first period earns 5%, the second earns 0% and the final value is £105 under the stated rebalancing and cost assumptions. [Input prices](../QUICKSTART.md#check-one-calculation-by-hand) · [Run the tests](programming-practices.md#running-tests) · [Return functions](../implementations/portfolio_returns.py)
+
+For your first deliverable, give another student the input, the command to regenerate the table and the expected result. Ask them to rerun it from a clean checkout. Once they can trace the figures to the prices and weights, extend the same steps to a small historical sample and document the source, dates and adjustments. [Research pipeline exercise](programming-practices.md#exercise-2-implement-research-pipeline)
+
 ### Project 1: Multi-Factor Portfolio with ML Enhancement
 
-Build systematic equity strategy combining traditional factors with machine learning:
+Extend the systematic equity strategy by comparing a traditional factor rule with a machine-learning version on the same evaluation dates. Keep the first rule as your benchmark.
 
 **Components**:
 - Collect equity characteristics (value, momentum, quality, size, volatility)
@@ -255,7 +198,7 @@ Build systematic equity strategy combining traditional factors with machine lear
 
 ### Project 2: Alternative Data Integration
 
-Integrate alternative data source into quantitative strategy:
+Extend the systematic equity strategy or the reproducible pipeline with one dated alternative-data input. Document when each observation could first have entered the decision.
 
 **Steps**:
 - Identify alternative data source (sentiment, web traffic, satellite, etc.)
@@ -274,16 +217,16 @@ Integrate alternative data source into quantitative strategy:
 
 ### Project 3: Reinforcement Learning for Execution
 
-Apply reinforcement learning to optimal execution problem:
+Extend the microstructure study to a comparison of execution policies once you can explain how your simulator produces trades and fills.
 
 **Components**:
 - Define state space (inventory, spread, volatility, time remaining)
 - Define action space (order sizes and types)
 - Specify reward function (implementation shortfall, risk-adjusted cost)
 - Implement Q-learning or policy gradient method
-- Train using historical order book data or simulation
-- Compare to Almgren-Chriss and heuristic strategies
-- Evaluate on held-out data
+- Fit or calibrate the environment on a training period, then hold its parameters fixed for evaluation.
+- Specify how the simulator handles queue position, latency, partial fills and market impact. A historical replay records orders and fills that occurred. It cannot tell you which orders a different policy would have filled or how other traders would have responded. If the simulator assumes orders are too small to affect the book, say where that assumption is plausible.
+- Evaluate the learned policy, an even execution schedule and an Almgren–Chriss schedule on the same held-out scenarios. Give all three the same parent order, deadline and treatment of unfinished quantity. Change one fill or impact assumption and see whether the ranking survives.
 
 **Validation**:
 - Out-of-sample execution cost vs. benchmarks

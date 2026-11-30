@@ -2,6 +2,12 @@
 
 A trading rule can look profitable because you chose it after seeing the returns. To judge whether it might work on new data, you need to know how the returns were measured, how the rule was chosen and what evidence you set aside to test it. This curriculum develops that judgement through readings and exercises in empirical asset pricing, financial econometrics and systematic trading.
 
+## Working through the curriculum
+
+1. **Check a return by hand.** Compare rebalancing with buy and hold using two assets and three closes, then run the same calculation in Python. [Quick start](QUICKSTART.md)
+2. **Choose the task for your phase.** Find its first check in the exercise index. Do that calculation before you move to the full task, and use the suggested reading or lab when you need to settle a choice about the method. [Curriculum](CURRICULUM.md) · [Exercise index](exercises/README.md)
+3. **Explain a result someone else can reproduce.** Keep the data decisions, timing and benchmark beside your code. When reading a paper, choose one result you can trace to its inputs and method. If you use different data, explain how the resulting comparison changes. [Reading and replication guide](papers/essential-readings.md#implementation-and-replication-strategy)
+
 ## Where to start
 
 ### If you study finance
@@ -20,17 +26,11 @@ If you already write code, start with what the numbers mean in finance. The Fina
 
 Work through the pairs that fill gaps in your preparation. Then use the econometrics readings to study the methods you have just used, and the market microstructure readings to learn how order placement, liquidity and trading costs affect the strategies you test. [Econometric methods](resources/econometric-methods.md) · [Market microstructure](resources/market-microstructure.md)
 
-## Working through the curriculum
-
-The two routes lead to the same programme of independent study. Use the Quick Start to check your preparation and calculate your first return series. The curriculum then takes you from portfolio returns and volatility to forecasting, execution and a research project you can reproduce. [Quick Start](QUICKSTART.md) · [Curriculum](CURRICULUM.md)
-
-When you read a paper, reproduce one result and keep a record of the data, assumptions and choices needed to obtain it. Change one choice at a time and explain what the result can still support. The readings give priority to work whose methods and evidence you can examine in this way.
-
 ## Repository guide
 
 - [Resources](resources/) contains annotated readings on mathematics, econometrics, market microstructure, programming and advanced topics.
 - The [annotated reading list](papers/essential-readings.md) connects research papers to the curriculum and suggests results to reproduce.
-- The [curriculum](CURRICULUM.md) contains the tasks and projects. The [repository status](STATUS.md) describes the standalone exercises and worked examples still to be developed.
+- [Worked implementations](implementations/) takes you from the first return calculation to a runnable test. The [repository status](STATUS.md) shows where to find worked material and where to expect starter code.
 
 ## Contributing and feedback
 

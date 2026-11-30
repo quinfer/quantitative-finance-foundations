@@ -74,11 +74,10 @@ Read these papers alongside the spread and execution tasks. Start with how the a
 
 **Roll, R. (1984).** *A Simple Implicit Measure of the Effective Bid–Ask Spread in an Efficient Market*. Journal of Finance.  
 **Theme**: Spread estimation from price series (Phase 3)  
-**Key contribution**: Shows how to infer effective spread from serial covariance of price changes without direct quote data.  
+**Key contribution**: Uses the covariance of successive transaction price changes to infer an effective spread under the model's assumptions. [Roll's paper](https://doi.org/10.1111/j.1540-6261.1984.tb03897.x)\
 **Implementation ideas**:
-- Implement Roll’s estimator on daily data for multiple stocks.
-- Compare implied spreads to quoted spreads where available.
-- Examine how estimates vary with volatility and turnover.
+- Estimate the covariance using price changes in currency units. Record windows with a positive covariance separately, since there is no real-valued spread from the formula in those windows.
+- Where you have matched trades and quotes, compare the implied spread with the directly measured effective spread. Report the quoted spread separately. [Spread exercise](../resources/market-microstructure.md#exercise-1-measuring-transaction-costs)
 
 **Glosten, L. R., & Milgrom, P. R. (1985).** *Bid, Ask and Transaction Prices in a Specialist Market with Heterogeneously Informed Traders*. Journal of Financial Economics.  
 **Theme**: Adverse selection and information (Phase 3)  
@@ -96,7 +95,7 @@ Read these papers alongside the spread and execution tasks. Start with how the a
 
 **Amihud, Y. (2002).** *Illiquidity and Stock Returns: Cross-Section and Time-Series Effects*. Journal of Financial Markets.  
 **Theme**: Illiquidity measure and liquidity premium (Phase 3–4)  
-**Key contribution**: Introduces Amihud illiquidity ratio and shows illiquid stocks earn higher returns.  
+**Key contribution**: Reports a positive cross-sectional association between average returns and illiquidity in the sample studied. The measure uses absolute daily return relative to dollar volume. [Amihud's paper](https://doi.org/10.1016/S1386-4181(01)00024-6)\
 **Implementation ideas**:
 - Compute Amihud measure across stocks and time.
 - Test whether illiquidity predicts returns in your sample.
@@ -104,19 +103,17 @@ Read these papers alongside the spread and execution tasks. Start with how the a
 
 ### 2.2 Information Content and Price Discovery
 
-**Hasbrouck, J. (1991).** *Measuring the Information Content of Stock Trades*. Journal of Finance.  
-**Theme**: Trade informativeness and VAR decomposition (Phase 3)  
-**Key contribution**: Uses VARs to decompose price changes into trade‑related and public information components.  
-**Implementation ideas**:
-- Implement simplified VAR framework using trade and quote data.
-- Estimate information shares for different trading venues or securities.
+**Hasbrouck, J. (1991).** *[Measuring the Information Content of Stock Trades](https://doi.org/10.1111/j.1540-6261.1991.tb03749.x)*. Journal of Finance, 46(1), 179–207.
 
-**Hasbrouck, J. (2002).** *Stalking the “Efficient” Price in Market Microstructure Specifications*. Journal of Finance.  
-**Theme**: Efficient price, microstructure noise, and volatility (Phase 3)  
-**Key contribution**: Discusses methods for extracting efficient price from noisy quotes and trades.  
-**Implementation ideas**:
-- Implement simple efficient price estimators.
-- Compare realised volatility from efficient vs. transaction prices.
+How long does a trade's effect on quotes last? Hasbrouck models trades and quote revisions jointly and uses the ultimate price response to an unexpected trade as a measure of its information effect. Fit a small vector autoregression to a sequence of signed trades and midpoint revisions. Compare the response after one observation with the response over a longer horizon.
+
+**Hasbrouck, J. (1995).** *[One Security, Many Markets: Determining the Contributions to Price Discovery](https://doi.org/10.1111/j.1540-6261.1995.tb04054.x)*. Journal of Finance, 50(4), 1175–1199.
+
+Where does new information enter the price when the same security trades in two venues? This paper defines a venue's information share through its contribution to innovations in a common efficient price. Start by aligning quotes for the same security across venues. Explain what the venues' timestamp resolution lets you distinguish before comparing their estimated shares.
+
+**Hasbrouck, J. (2002).** *[Stalking the “Efficient Price” in Market Microstructure Specifications: An Overview](https://www.sciencedirect.com/science/article/pii/S1386418102000290)*. Journal of Financial Markets, 5(3), 329–339.
+
+Use this overview to ask what a model assumes about the unobserved efficient price and the prices you actually record. Compare realised volatility calculated from transaction prices and quote midpoints at two sampling frequencies. Explain which differences could reflect bid–ask bounce and which would require further evidence.
 
 ---
 
@@ -126,7 +123,7 @@ Use these papers when an exercise asks you to model dependence, quantify uncerta
 
 ### 3.1 Volatility Modelling
 
-**Engle, R. F. (1982).** *Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of UK Inflation*. Econometrica.  
+**Engle, R. F. (1982).** *[Autoregressive Conditional Heteroscedasticity with Estimates of the Variance of United Kingdom Inflation](https://doi.org/10.2307/1912773)*. Econometrica.\
 **Theme**: ARCH models (Phase 2)  
 **Key contribution**: Introduces ARCH for modelling time‑varying volatility.  
 **Implementation ideas**:
@@ -142,13 +139,13 @@ Use these papers when an exercise asks you to model dependence, quantify uncerta
 
 ### 3.2 Dependence, Cointegration, and Inference
 
-**Dickey, D. A., & Fuller, W. A. (1979).** *Distribution of the Estimators for Autoregressive Time Series with a Unit Root*. Journal of the American Statistical Association.  
+**Dickey, D. A., & Fuller, W. A. (1979).** *[Distribution of the Estimators for Autoregressive Time Series with a Unit Root](https://doi.org/10.1080/01621459.1979.10482531)*. Journal of the American Statistical Association.\
 **Theme**: Unit root testing (Phase 2)  
 **Implementation ideas**:
-- Implement simple ADF test and compare to `statsmodels`.
-- Examine effect of lag length selection.
+- Reproduce the Dickey–Fuller test statistic for a simple simulated autoregression. Match the intercept and trend specification and set the number of lagged differences to zero for the first software comparison.
+- Add lagged differences for the augmented test and see how the lag choice affects the result. [Test settings in statsmodels](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html)
 
-**Johansen, S. (1988).** *Statistical Analysis of Cointegration Vectors*. Journal of Economic Dynamics and Control.  
+**Johansen, S. (1988).** *[Statistical Analysis of Cointegration Vectors](https://doi.org/10.1016/0165-1889(88)90041-3)*. Journal of Economic Dynamics and Control.\
 **Theme**: Cointegration (Phase 2)  
 **Implementation ideas**:
 - Use Johansen procedure to test cointegration in pairs trading or term structure data.
@@ -221,7 +218,7 @@ Read Markowitz to understand the portfolio problem when expected returns and cov
 
 ### 5.1 Foundations
 
-**Markowitz, H. (1952).** *Portfolio Selection*. Journal of Finance.  
+**Markowitz, H. (1952).** *[Portfolio Selection](https://doi.org/10.1111/j.1540-6261.1952.tb01525.x)*. Journal of Finance.\
 **Theme**: Mean–variance optimisation (Phase 1)  
 **Key contribution**: Formalises diversification and introduces efficient frontier.  
 **Implementation ideas**:
@@ -268,7 +265,7 @@ Read Markowitz to understand the portfolio problem when expected returns and cov
 ### Phase 3 (Market Microstructure)
 
 - Roll (1984), Glosten–Milgrom (1985), Kyle (1985) – spreads and information.
-- Hasbrouck (1991, 2002) – information content and efficient price.
+- [Hasbrouck (1991, 1995, 2002)](#22-information-content-and-price-discovery) – trade impact, price discovery across venues and the efficient price.
 - Amihud (2002) – illiquidity and returns.
 
 ### Phase 4 (Advanced Applications)
@@ -283,8 +280,8 @@ Read Markowitz to understand the portfolio problem when expected returns and cov
 
 ## Implementation and Replication Strategy
 
-1. Choose one result and write down the financial question, sample and method. Record which inputs and choices you need to recover the result.
-2. Reproduce the table or figure where the inputs are available. If you use a substitute sample or change the design, label the result as an extension and explain the difference.
-3. Change one assumption or choice at a time. Report where the result holds up and where it changes, then give the commands needed to rerun your analysis.
+1. Choose one table or figure. Write down the financial question, sample, comparison and date at which each input was available. Record the paper version and the page, section or table you consulted.
+2. Reproduce the calculation where the inputs are available. If you use a substitute sample, use the authors’ units where possible and label the result as an extension. Explain what the different sample or design lets you compare.
+3. Change one assumption or choice at a time. Record what changes in the result and which conclusion depends on it, then give the commands needed to rerun your analysis. [Exercise index](../exercises/README.md)
 
 Use your notes to connect the paper to the task it supports. [Quick Start](../QUICKSTART.md) · [Curriculum](../CURRICULUM.md) · [Contributing](../CONTRIBUTING.md)

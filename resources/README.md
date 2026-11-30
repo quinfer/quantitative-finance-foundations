@@ -1,6 +1,6 @@
 # Reading guides
 
-Choose the guide that helps with the question you are working on. Each guide suggests what to read, what to calculate and how to check the result. The curriculum sets out the order in which these questions arise. [Curriculum](../CURRICULUM.md)
+Start with the question in your current curriculum task. Use the guide to find one reading that helps with that question and one check you can run. The exercise index links each phase to its first calculation or worked lab. [Curriculum](../CURRICULUM.md) · [Exercise index](../exercises/README.md)
 
 - [Mathematical foundations](mathematical-foundations.md) connects probability and linear algebra to simulation and portfolio risk.
 - [Programming practices](programming-practices.md) shows how to turn a calculation into an analysis that someone else can run and inspect.
